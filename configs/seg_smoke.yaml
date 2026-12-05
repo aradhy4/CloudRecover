@@ -1,0 +1,19 @@
+# Phase 7 smoke run: cloud segmentation U-Net (RICE-II real masks only).
+seg:
+  profile: smoke
+  epochs: 2
+  warmup_epochs: 2
+  patience: 5               # epochs without val IoU improvement
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 16
+  depth: 4
+  dropout: 0.1
+  loss: {w_bce: 1.0, w_dice: 1.0}
+  train_images: 16
+  val_images: 4
+  test_images: 4
+  examples: 6

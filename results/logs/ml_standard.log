@@ -1,0 +1,36 @@
+profile=standard xgboost=yes (cuda)
+
+=== RICE1 ===
+train px 698000 (349 images x 2000), val px 39500, features 26 [38s]
+  RF {'max_depth': 16, 'min_samples_leaf': 20} val MAE 0.0625
+  RF {'max_depth': 16, 'min_samples_leaf': 50} val MAE 0.0622
+  RF {'max_depth': 24, 'min_samples_leaf': 20} val MAE 0.0646
+  RF {'max_depth': 24, 'min_samples_leaf': 50} val MAE 0.0616
+  XGB {'max_depth': 6, 'learning_rate': 0.05} val MAE 0.0495
+  XGB {'max_depth': 6, 'learning_rate': 0.1} val MAE 0.0484
+  XGB {'max_depth': 8, 'learning_rate': 0.05} val MAE 0.0480
+  XGB {'max_depth': 8, 'learning_rate': 0.1} val MAE 0.0487
+  XGB {'max_depth': 10, 'learning_rate': 0.05} val MAE 0.0501
+  XGB {'max_depth': 10, 'learning_rate': 0.1} val MAE 0.0489
+  final random_forest: val pixel MAE 0.0606 (identity 0.1096), 19.66 MB
+  final xgboost: val pixel MAE 0.0498 (identity 0.1096), 1.48 MB
+  test 200/288 [76s]
+        model region  images    mae    psnr   ssim  pooled_r2
+     identity  whole     288 0.1257 17.7716 0.7660     0.4213
+random_forest  whole     288 0.0477 27.2877 0.9016     0.8679
+      xgboost  whole     288 0.0494 25.7985 0.8965     0.8734
+
+=== RICE2 ===
+train px 987308 (499 images x 2000), val px 65500, features 26 [53s]
+  RF {'max_depth': 16, 'min_samples_leaf': 20} val MAE 0.0503
+  RF {'max_depth': 16, 'min_samples_leaf': 50} val MAE 0.0508
+  RF {'max_depth': 24, 'min_samples_leaf': 20} val MAE 0.0502
+  RF {'max_depth': 24, 'min_samples_leaf': 50} val MAE 0.0505
+  XGB {'max_depth': 6, 'learning_rate': 0.05} val MAE 0.0464
+  XGB {'max_depth': 6, 'learning_rate': 0.1} val MAE 0.0464
+  XGB {'max_depth': 8, 'learning_rate': 0.05} val MAE 0.0465
+  XGB {'max_depth': 8, 'learning_rate': 0.1} val MAE 0.0476
+  XGB {'max_depth': 10, 'learning_rate': 0.05} val MAE 0.0474
+  XGB {'max_depth': 10, 'learning_rate': 0.1} val MAE 0.0479
+  final random_forest: val pixel MAE 0.0501 (identity 0.0890), 61.08 MB
+  final xgboost: val pixel MAE 0.0471 (identity 0.0890), 2.32 MB

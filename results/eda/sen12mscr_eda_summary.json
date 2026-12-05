@@ -1,0 +1,207 @@
+{
+  "pairs": 7868,
+  "used": 7674,
+  "identity_mae_rgb": {
+    "mean": 0.1212812472964375,
+    "median": 0.07972629740834236
+  },
+  "change_fraction": {
+    "mean": 0.4900264068913702,
+    "share_pairs_lt_10pct_changed": 0.2150117279124316,
+    "share_pairs_gt_90pct_changed": 0.21344800625488664
+  },
+  "brightening_mean": 0.10846618464263662,
+  "share_pairs_darker_when_cloudy": 0.07597081052905916,
+  "clear_ndvi_mean": 0.3320187806601722,
+  "clear_refs_mostly_saturated_gt50pct": 49,
+  "spearman_change_vs_mae": 0.8893689800952834,
+  "median_by_season": {
+    "fall": {
+      "mae_cloudy_vs_clear": 0.0753,
+      "change_fraction": 0.4142,
+      "clear_ndvi_mean": 0.3158,
+      "brightening": 0.0687
+    },
+    "spring": {
+      "mae_cloudy_vs_clear": 0.0848,
+      "change_fraction": 0.4654,
+      "clear_ndvi_mean": 0.4576,
+      "brightening": 0.0746
+    },
+    "summer": {
+      "mae_cloudy_vs_clear": 0.0743,
+      "change_fraction": 0.4639,
+      "clear_ndvi_mean": 0.3799,
+      "brightening": 0.0676
+    },
+    "winter": {
+      "mae_cloudy_vs_clear": 0.0829,
+      "change_fraction": 0.5673,
+      "clear_ndvi_mean": 0.2477,
+      "brightening": 0.079
+    }
+  },
+  "ks_train_vs_test_identity_mae": {
+    "D": 0.06106119614113925,
+    "p": 0.0013613152870075873
+  },
+  "bands": [
+    {
+      "band": "B1",
+      "clear_p1": 900.0,
+      "clear_median": 1300.0,
+      "clear_p99": 2100.0,
+      "cloudy_p1": 1100.0,
+      "cloudy_median": 1900.0,
+      "cloudy_p99": 8000.0,
+      "clear_mean_refl": 0.1412,
+      "cloudy_mean_refl": 0.25,
+      "share_above_10000_cloudy": 0.001
+    },
+    {
+      "band": "B2",
+      "clear_p1": 700.0,
+      "clear_median": 1000.0,
+      "clear_p99": 2200.0,
+      "cloudy_p1": 800.0,
+      "cloudy_median": 1600.0,
+      "cloudy_p99": 8100.0,
+      "clear_mean_refl": 0.1171,
+      "cloudy_mean_refl": 0.2268,
+      "share_above_10000_cloudy": 0.0015
+    },
+    {
+      "band": "B3",
+      "clear_p1": 400.0,
+      "clear_median": 900.0,
+      "clear_p99": 2400.0,
+      "cloudy_p1": 500.0,
+      "cloudy_median": 1500.0,
+      "cloudy_p99": 7900.0,
+      "clear_mean_refl": 0.1079,
+      "cloudy_mean_refl": 0.2104,
+      "share_above_10000_cloudy": 0.0012
+    },
+    {
+      "band": "B4",
+      "clear_p1": 200.0,
+      "clear_median": 800.0,
+      "clear_p99": 3400.0,
+      "cloudy_p1": 300.0,
+      "cloudy_median": 1500.0,
+      "cloudy_p99": 8500.0,
+      "clear_mean_refl": 0.105,
+      "cloudy_mean_refl": 0.2124,
+      "share_above_10000_cloudy": 0.0028
+    },
+    {
+      "band": "B5",
+      "clear_p1": 200.0,
+      "clear_median": 1100.0,
+      "clear_p99": 3600.0,
+      "cloudy_p1": 300.0,
+      "cloudy_median": 1700.0,
+      "cloudy_p99": 8600.0,
+      "clear_mean_refl": 0.1276,
+      "cloudy_mean_refl": 0.2288,
+      "share_above_10000_cloudy": 0.003
+    },
+    {
+      "band": "B6",
+      "clear_p1": 100.0,
+      "clear_median": 1900.0,
+      "clear_p99": 3900.0,
+      "cloudy_p1": 300.0,
+      "cloudy_median": 2400.0,
+      "cloudy_p99": 8800.0,
+      "clear_mean_refl": 0.1916,
+      "cloudy_mean_refl": 0.2839,
+      "share_above_10000_cloudy": 0.0037
+    },
+    {
+      "band": "B7",
+      "clear_p1": 100.0,
+      "clear_median": 2100.0,
+      "clear_p99": 4500.0,
+      "cloudy_p1": 300.0,
+      "cloudy_median": 2800.0,
+      "cloudy_p99": 9100.0,
+      "clear_mean_refl": 0.2212,
+      "cloudy_mean_refl": 0.3139,
+      "share_above_10000_cloudy": 0.0049
+    },
+    {
+      "band": "B8",
+      "clear_p1": 100.0,
+      "clear_median": 2100.0,
+      "clear_p99": 4400.0,
+      "cloudy_p1": 200.0,
+      "cloudy_median": 2700.0,
+      "cloudy_p99": 8800.0,
+      "clear_mean_refl": 0.2151,
+      "cloudy_mean_refl": 0.3005,
+      "share_above_10000_cloudy": 0.0038
+    },
+    {
+      "band": "B8A",
+      "clear_p1": 100.0,
+      "clear_median": 2400.0,
+      "clear_p99": 4900.0,
+      "cloudy_p1": 200.0,
+      "cloudy_median": 3000.0,
+      "cloudy_p99": 9300.0,
+      "clear_mean_refl": 0.2417,
+      "cloudy_mean_refl": 0.3323,
+      "share_above_10000_cloudy": 0.0057
+    },
+    {
+      "band": "B9",
+      "clear_p1": 0.0,
+      "clear_median": 700.0,
+      "clear_p99": 2200.0,
+      "cloudy_p1": 0.0,
+      "cloudy_median": 800.0,
+      "cloudy_p99": 5500.0,
+      "clear_mean_refl": 0.0761,
+      "cloudy_mean_refl": 0.1204,
+      "share_above_10000_cloudy": 0.0002
+    },
+    {
+      "band": "B10",
+      "clear_p1": 0.0,
+      "clear_median": 0.0,
+      "clear_p99": 100.0,
+      "cloudy_p1": 0.0,
+      "cloudy_median": 0.0,
+      "cloudy_p99": 1800.0,
+      "clear_mean_refl": 0.0021,
+      "cloudy_mean_refl": 0.0189,
+      "share_above_10000_cloudy": 0.0
+    },
+    {
+      "band": "B11",
+      "clear_p1": 0.0,
+      "clear_median": 1800.0,
+      "clear_p99": 5300.0,
+      "cloudy_p1": 0.0,
+      "cloudy_median": 2200.0,
+      "cloudy_p99": 6600.0,
+      "clear_mean_refl": 0.1961,
+      "cloudy_mean_refl": 0.2491,
+      "share_above_10000_cloudy": 0.0003
+    },
+    {
+      "band": "B12",
+      "clear_p1": 0.0,
+      "clear_median": 1000.0,
+      "clear_p99": 4300.0,
+      "cloudy_p1": 0.0,
+      "cloudy_median": 1500.0,
+      "cloudy_p99": 5300.0,
+      "clear_mean_refl": 0.1288,
+      "cloudy_mean_refl": 0.1803,
+      "share_above_10000_cloudy": 0.0001
+    }
+  ],
+  "sar": "not available: the downloaded archive has no Sentinel-1 data (see PROJECT_STATUS.md)"
+}

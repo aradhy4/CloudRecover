@@ -1,0 +1,32 @@
+{
+  "RICE2/random_forest": {
+    "grid": [
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 20
+      }
+    ],
+    "val_mae": [
+      0.08303868372062477
+    ],
+    "selected": {
+      "max_depth": 12,
+      "min_samples_leaf": 20
+    }
+  },
+  "RICE2/xgboost": {
+    "grid": [
+      {
+        "max_depth": 6,
+        "learning_rate": 0.1
+      }
+    ],
+    "val_mae": [
+      0.08062176406383514
+    ],
+    "selected": {
+      "max_depth": 6,
+      "learning_rate": 0.1
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Phase 5 smoke test: tiny subsets, checks the pipeline end to end. Results are NOT reported as findings.
+ml:
+  profile: smoke
+  datasets: [RICE1, RICE2, SEN12MSCR]
+  train_images: 40          # max training images (crops) per dataset; null = all
+  px_per_image: 500
+  max_train_pixels: 20000
+  selection_pixels: 20000   # subsample used for the hyper-parameter grid
+  val_images: 12
+  val_px_per_image: 400
+  test_images: 6            # max test images per dataset; null = all
+  examples: 2
+  rf: {n_estimators: 20, max_samples: 0.5, grid: {max_depth: [12], min_samples_leaf: [20]}}
+  xgb: {n_estimators: 200, early_stopping_rounds: 20, grid: {max_depth: [6], learning_rate: [0.1]}}

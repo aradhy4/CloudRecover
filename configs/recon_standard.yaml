@@ -1,0 +1,21 @@
+# Phase 6 standard run (RTX 4060 8 GB): all training data, bounded epochs.
+recon:
+  profile: standard
+  epochs: 60
+  warmup_epochs: 2
+  patience: 12               # epochs without val MAE improvement before stopping
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 32                   # U-Net channels 32-64-128-256, bottleneck 512
+  depth: 4
+  dropout: 0.1               # Dropout2d in bottleneck + decoder (used later for MC Dropout)
+  loss: {w_l1: 1.0, w_ssim: 0.2, w_cloud: 1.0}
+  train_images: null
+  val_images: null
+  test_images: null
+  samples_per_epoch: {SEN12MSCR: 2000}   # random subset of the 5,361 training pairs each epoch
+  num_workers: {RICE1: 0, RICE2: 0, SEN12MSCR: 4}
+  examples: 6

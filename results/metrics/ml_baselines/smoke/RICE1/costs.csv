@@ -1,0 +1,3 @@
+dataset,model,train_pixels,train_time_s,val_pixel_mae,val_pixel_mae_identity,checkpoint_mb,trees,nodes,test_tiles,inference_ms_per_tile,best_iteration
+RICE1,random_forest,20000,0.2,0.05946808816302536,0.11458633095026016,0.45,20,11286,24,79.6,
+RICE1,xgboost,20000,1.1,0.05789370462298393,0.11458633095026016,0.17,111,13283,24,69.4,16.0

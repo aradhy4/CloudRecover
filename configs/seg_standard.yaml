@@ -1,0 +1,19 @@
+# Phase 7 standard run: cloud segmentation U-Net (RICE-II real masks only).
+seg:
+  profile: standard
+  epochs: 80
+  warmup_epochs: 2
+  patience: 15               # epochs without val IoU improvement
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 32
+  depth: 4
+  dropout: 0.1
+  loss: {w_bce: 1.0, w_dice: 1.0}
+  train_images: null
+  val_images: null
+  test_images: null
+  examples: 6

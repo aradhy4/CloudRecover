@@ -1,0 +1,21 @@
+# Phase 6 smoke test: checks training, checkpointing, resume and evaluation. Not reported as results.
+recon:
+  profile: smoke
+  epochs: 2
+  warmup_epochs: 1
+  patience: 5
+  batch_size: 4
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 16
+  depth: 4
+  dropout: 0.1
+  loss: {w_l1: 1.0, w_ssim: 0.2, w_cloud: 1.0}
+  train_images: 16
+  val_images: 4
+  test_images: 4
+  samples_per_epoch: {SEN12MSCR: 16}
+  num_workers: {RICE1: 0, RICE2: 0, SEN12MSCR: 0}
+  examples: 2

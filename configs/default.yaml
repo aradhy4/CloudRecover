@@ -1,0 +1,30 @@
+# CloudRecover default configuration.
+# Dataset paths are read in place; original files are never modified or copied.
+# Relative paths resolve against the project root.
+paths:
+  rice1_root: data/raw/RICE1          # cloud/ (cloudy), label/ (clear reference)
+  rice2_root: data/raw/RICE2          # cloud/, label/, mask/ (binary cloud mask)
+  sen12mscr_root: null                # extracted folder (not used: the archive is read in place)
+  sen12mscr_zip: C:/Users/annuk/Downloads/Data.zip   # SEN12MS-CR optical part (S2 cloudy/clear only, no S1), read without extraction
+  manifests: data/manifests
+  splits: data/splits
+  processed: data/processed
+  checkpoints: checkpoints
+  results: results
+
+seed: 42
+device: auto                          # auto -> cuda > mps > cpu
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  terrain_bins: [60, 140]            # clear-reference mean luma thresholds for split balancing
+
+data:
+  patch_size: 256
+  num_workers: 0                      # Windows: 0 avoids spawn overhead; raise on Linux/macOS
+
+grouping:
+  border_threshold: 15.0              # grey levels; see docs/preprocessing_report.md
+  near_dup_hamming: 6                 # of 256 dHash bits

@@ -1,0 +1,21 @@
+# Phase 6 full run: longer schedule; use only after the standard run has been checked.
+recon:
+  profile: full
+  epochs: 150
+  warmup_epochs: 3
+  patience: 25
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 32
+  depth: 4
+  dropout: 0.1
+  loss: {w_l1: 1.0, w_ssim: 0.2, w_cloud: 1.0}
+  train_images: null
+  val_images: null
+  test_images: null
+  samples_per_epoch: {SEN12MSCR: 5361}
+  num_workers: {RICE1: 0, RICE2: 0, SEN12MSCR: 4}
+  examples: 6

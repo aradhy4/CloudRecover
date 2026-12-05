@@ -1,0 +1,96 @@
+pairs 7868, missing 0, ignored entries 448 ['spring_cloudy/summer']
+  500/7868  45s
+  1000/7868  89s
+  1500/7868  133s
+  2000/7868  175s
+  2500/7868  221s
+  3000/7868  278s
+  3500/7868  324s
+  4000/7868  370s
+  4500/7868  415s
+  5000/7868  455s
+  5500/7868  501s
+  6000/7868  545s
+  6500/7868  588s
+  7000/7868  632s
+  7500/7868  673s
+read+stats 705s
+{
+ "archive": "C:\\Users\\annuk\\Downloads\\Data.zip",
+ "scan": {
+  "n_entries": 16193,
+  "n_ignored": 448,
+  "ignored_prefixes": [
+   "spring_cloudy/summer"
+  ]
+ },
+ "pairs": 7868,
+ "seed": 42,
+ "excluded": 194,
+ "near_duplicate_pairs": 0,
+ "near_duplicate_pairs_cross_scene": 0,
+ "scenes": 175,
+ "groups": 175,
+ "alignment_status": {
+  "aligned": 5378,
+  "unverifiable": 2296,
+  "suspect": 194
+ },
+ "nodata_pairs": 0,
+ "pairs_with_rgb_above_10000": 968,
+ "exclude_reasons": {
+  "misaligned (> 1 px, confident, textured)": 194
+ },
+ "clear_bright_fraction_quantiles": {
+  "0.5": 0.0,
+  "0.9": 0.002,
+  "0.95": 0.005,
+  "0.99": 0.031,
+  "1.0": 1.0
+ },
+ "clear_refs_mostly_saturated_gt50pct": 49,
+ "per_split": {
+  "train": {
+   "pairs": 5361,
+   "fraction": 0.699,
+   "groups": 123,
+   "seasons": {
+    "spring": 1367,
+    "summer": 1315,
+    "fall": 1358,
+    "winter": 1321
+   },
+   "mean_mae_cloudy_vs_clear": 0.1223,
+   "mean_change_fraction": 0.498,
+   "mean_clear_ndvi": 0.341
+  },
+  "val": {
+   "pairs": 1127,
+   "fraction": 0.147,
+   "groups": 26,
+   "seasons": {
+    "spring": 308,
+    "summer": 251,
+    "fall": 296,
+    "winter": 272
+   },
+   "mean_mae_cloudy_vs_clear": 0.118,
+   "mean_change_fraction": 0.477,
+   "mean_clear_ndvi": 0.292
+  },
+  "test": {
+   "pairs": 1186,
+   "fraction": 0.155,
+   "groups": 26,
+   "seasons": {
+    "spring": 283,
+    "summer": 280,
+    "fall": 288,
+    "winter": 335
+   },
+   "mean_mae_cloudy_vs_clear": 0.1198,
+   "mean_change_fraction": 0.466,
+   "mean_clear_ndvi": 0.331
+  }
+ }
+}
