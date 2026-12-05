@@ -84,7 +84,9 @@ def worker_init_fn(worker_id: int) -> None:
         ds.reseed(getattr(ds, "epoch", 0), worker_id + 1)
 
 
-BAND_SETS = {"rgb": (3, 2, 1), "rgbn": (3, 2, 1, 7), "all": tuple(range(13))}
+BAND_SETS = {"rgb": (3, 2, 1), "rgbn": (3, 2, 1, 7), "all": tuple(range(13)),
+             # all 13 bands with R, G, B, NIR first, so a residual model can add its RGB(+NIR) input directly
+             "all_rgbn_first": (3, 2, 1, 7, 0, 4, 5, 6, 8, 9, 10, 11, 12)}
 
 
 class SEN12MSCRDataset(Dataset):

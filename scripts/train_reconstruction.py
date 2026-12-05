@@ -22,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 from torch.utils.data import DataLoader, RandomSampler  # noqa: E402
 
@@ -29,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.datasets import worker_init_fn  # noqa: E402
 from src.data.loaders import make_dataset  # noqa: E402
 from src.evaluation.metrics import MetricAccumulator  # noqa: E402
+from src.inference.reconstruct import reconstruct  # noqa: E402
 from src.models.unet import build_model, count_parameters  # noqa: E402
 from src.training.losses import ReconstructionLoss, ssim  # noqa: E402
 from src.training.trainer import Trainer, load_checkpoint_model  # noqa: E402
@@ -37,9 +39,20 @@ from src.utils.device import get_device  # noqa: E402
 from src.utils.seed import set_seed  # noqa: E402
 
 
+# Channel routing (Phase 8): the model sees the first N_IN input bands and predicts the first N_OUT bands.
+# RICE and RGB-only runs: 3 -> 3. SEN12MS-CR band order is R, G, B, NIR, then the other 9 bands.
+N_IN, N_OUT = 3, 3
+BANDS_FOR = {3: "rgb", 4: "rgbn", 13: "all_rgbn_first"}
+
+
+def io(batch, device):
+    return (batch["cloudy"][:, :N_IN].to(device, non_blocking=True),
+            batch["clear"][:, :N_OUT].to(device, non_blocking=True))
+
+
 def make_step(loss_fn):
     def step(model, batch, device):
-        x, y = batch["cloudy"].to(device, non_blocking=True), batch["clear"].to(device, non_blocking=True)
+        x, y = io(batch, device)
         pred = model(x)
         return loss_fn(pred, y, batch["mask"].to(device), batch["has_mask"].to(device))
     return step
@@ -48,10 +61,10 @@ def make_step(loss_fn):
 def validate(model, loader, device) -> dict:
     mae, mse_img, ss, cl_abs, cl_n, n = 0.0, [], 0.0, 0.0, 0.0, 0
     for b in loader:
-        x, y = b["cloudy"].to(device), b["clear"].to(device)
+        x, y = io(b, device)
         with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             p = model(x)
-        p = p.float().clamp(0, 1)
+        p, y = p.float().clamp(0, 1)[:, :3], y[:, :3]          # model selection on RGB
         e = (p - y).abs()
         mae += float(e.mean(dim=(1, 2, 3)).sum())
         mse_img.append(((p - y) ** 2).mean(dim=(1, 2, 3)).cpu())
@@ -72,34 +85,41 @@ def to_display(x: np.ndarray, dataset: str) -> np.ndarray:
 
 @torch.no_grad()
 def evaluate(model, name: str, run: str, R: dict, device, out_metrics: Path, out_pred: Path, seed: int) -> dict:
-    te = make_dataset(name, "test", max_samples=R.get("test_images"), seed=seed, cache=False)
+    te = make_dataset(name, "test", max_samples=R.get("test_images"), seed=seed, cache=False, bands=BANDS_FOR[max(N_IN, N_OUT)])
+    extra = []
     loader = DataLoader(te, batch_size=R["batch_size"], shuffle=False, num_workers=R["num_workers"].get(name, 0))
     acc = MetricAccumulator()
     n_tiles = len(te)
     ex = set(np.linspace(0, n_tiles - 1, R.get("examples", 4)).astype(int).tolist())
     model.eval()
-    warm = te[0]["cloudy"][None].to(device)
+    warm = te[0]["cloudy"][None, :N_IN].to(device)
     for _ in range(3):                      # cuDNN autotune / allocation outside the timed region
         model(warm)
     t_model, k = 0.0, 0
     for b in loader:
-        x = b["cloudy"].to(device)
+        x = b["cloudy"][:, :N_IN].to(device)
         if device.type == "cuda":
             torch.cuda.synchronize()
         t0 = time.time()
-        p = model(x).float().clamp(0, 1)
+        p = reconstruct(model, x)              # the same function the GUI and verification use
         if device.type == "cuda":
             torch.cuda.synchronize()
         t_model += time.time() - t0
-        p, x_np, y_np = p.cpu().numpy(), b["cloudy"].numpy(), b["clear"].numpy()
+        p, x_np, y_np = p.cpu().numpy(), b["cloudy"][:, :N_OUT].numpy(), b["clear"][:, :N_OUT].numpy()
         for i in range(len(p)):
             mask = b["mask"][i, 0].numpy() if b["has_mask"][i] > 0 else None
             meta = dict(dataset=name, uid=b["uid"][i], origin=f"{int(b['origin'][i][0])}_{int(b['origin'][i][1])}")
-            acc.add(x_np[i], y_np[i], mask, model="identity", **meta)
-            acc.add(p[i], y_np[i], mask, model=run, **meta)
+            acc.add(x_np[i][:3], y_np[i][:3], mask, model="identity", **meta)      # metrics on RGB
+            acc.add(p[i][:3], y_np[i][:3], mask, model=run, **meta)
+            if N_OUT >= 4:                                                          # NIR and NDVI (SEN12MS-CR)
+                nd = lambda a: (a[3] - a[0]) / (a[3] + a[0] + 1e-6)  # noqa: E731
+                extra.append({**meta, "nir_mae_model": float(np.abs(p[i][3] - y_np[i][3]).mean()),
+                              "nir_mae_identity": float(np.abs(x_np[i][3] - y_np[i][3]).mean()),
+                              "ndvi_mae_model": float(np.abs(nd(p[i]) - nd(y_np[i])).mean()),
+                              "ndvi_mae_identity": float(np.abs(nd(x_np[i]) - nd(y_np[i])).mean())})
             if k in ex:
                 cols = [("cloudy input", x_np[i]), (run, p[i]), ("clear reference", y_np[i]),
-                        ("|error|", np.abs(p[i] - y_np[i]).mean(0))]
+                        ("|error| (RGB)", np.abs(p[i][:3] - y_np[i][:3]).mean(0))]
                 fig, ax = plt.subplots(1, len(cols), figsize=(3 * len(cols), 3.2))
                 for a, (t, im) in zip(ax, cols):
                     if im.ndim == 3:
@@ -112,6 +132,10 @@ def evaluate(model, name: str, run: str, R: dict, device, out_metrics: Path, out
             k += 1
     out_metrics.mkdir(parents=True, exist_ok=True)
     acc.per_image().to_csv(out_metrics / "per_tile.csv", index=False)
+    if extra:
+        ex_df = pd.DataFrame(extra)
+        ex_df.to_csv(out_metrics / "nir_ndvi_per_tile.csv", index=False)
+        print("NIR / NDVI MAE (model vs identity):", ex_df.drop(columns=["dataset", "uid", "origin"]).mean().round(4).to_dict())
     summ = acc.summary(["dataset", "model"])
     summ.to_csv(out_metrics / "summary.csv", index=False)
     print(summ[["model", "region", "images", "mae", "psnr", "ssim", "pooled_r2"]].round(4).to_string(index=False))
@@ -125,6 +149,8 @@ def main() -> None:
     ap.add_argument("--dataset", required=True, choices=["RICE1", "RICE2", "SEN12MSCR"])
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--in-bands", type=int, default=3, choices=[3, 4, 13], help="SEN12MS-CR only: 3 RGB, 4 RGB+NIR, 13 all")
+    ap.add_argument("--out-bands", type=int, default=3, choices=[3, 4], help="SEN12MS-CR only: 3 RGB, 4 RGB+NIR")
     args = ap.parse_args()
     cfg = load_config(args.config)
     R = cfg["recon"]
@@ -139,16 +165,26 @@ def main() -> None:
         d.mkdir(parents=True, exist_ok=True)
     print(f"device {device} | {run} | profile {prof}")
 
-    mk = dict(in_ch=3, out_ch=3, base=R["base"], depth=R["depth"], dropout=R["dropout"])
+    global N_IN, N_OUT
+    N_IN, N_OUT = args.in_bands, args.out_bands
+    if name != "SEN12MSCR" and (N_IN, N_OUT) != (3, 3):
+        raise SystemExit("RICE is RGB only")
+    if (N_IN, N_OUT) != (3, 3):
+        run = f"{run}_in{N_IN}_out{N_OUT}"
+        ck, out_m, out_p = (d.parent / run for d in (ck, out_m, out_p))
+        for d in (ck, out_m, out_p):
+            d.mkdir(parents=True, exist_ok=True)
+    bands = BANDS_FOR[max(N_IN, N_OUT)]
+    mk = dict(in_ch=N_IN, out_ch=N_OUT, base=R["base"], depth=R["depth"], dropout=R["dropout"])
     model = build_model(args.model, **mk)
     n_params = count_parameters(model)
     print(f"parameters: {n_params:,}")
-    meta = {"model": args.model, "dataset": name, "profile": prof, "recon_config": R, "seed": seed}
+    meta = {"model": args.model, "dataset": name, "in_bands": N_IN, "out_bands": N_OUT, "profile": prof, "recon_config": R, "seed": seed}
     summary = {}
     if not args.eval_only:
         nw = R["num_workers"].get(name, 0)
-        tr = make_dataset(name, "train", augment=True, max_samples=R.get("train_images"), seed=seed, cache=(nw == 0))
-        va = make_dataset(name, "val", max_samples=R.get("val_images"), seed=seed, cache=(nw == 0))
+        tr = make_dataset(name, "train", augment=True, max_samples=R.get("train_images"), seed=seed, cache=(nw == 0), bands=bands)
+        va = make_dataset(name, "val", max_samples=R.get("val_images"), seed=seed, cache=(nw == 0), bands=bands)
         spe = R.get("samples_per_epoch", {}).get(name)
         sampler = RandomSampler(tr, num_samples=min(spe, len(tr))) if spe else RandomSampler(tr)
         tl = DataLoader(tr, batch_size=R["batch_size"], sampler=sampler, num_workers=nw, drop_last=True,
@@ -160,7 +196,7 @@ def main() -> None:
         trainer = Trainer(model, make_step(ReconstructionLoss(L["w_l1"], L["w_ssim"], L["w_cloud"])), validate, ck,
                           device, lr=R["lr"], weight_decay=R["weight_decay"], epochs=R["epochs"],
                           warmup_epochs=R["warmup_epochs"], patience=R["patience"], monitor="val_mae", mode="min",
-                          grad_clip=R["grad_clip"], amp=R.get("amp", True), meta=meta)
+                          grad_clip=R["grad_clip"], amp=R.get("amp", True), meta=meta, ema_decay=R.get("ema_decay"))
         if args.resume:
             trainer.resume()
         summary = trainer.fit(tl, vl, on_epoch_start=tr.reseed)

@@ -1,0 +1,15 @@
+{
+  "run": "autoencoder_SEN12MSCR",
+  "dataset": "SEN12MSCR",
+  "tiles_checked": 4,
+  "max_abs_diff_vs_reported": {
+    "whole_mae": 8.741456741789833e-08,
+    "whole_rmse": 8.830792963543388e-08,
+    "whole_ssim": 3.9461794720807575e-08,
+    "whole_psnr": 1.7785597705710643e-06
+  },
+  "consistent": true,
+  "png_roundtrip_max_error": 5.002346038818217e-05,
+  "png_quantisation_bound": 5e-05,
+  "png_ok": true
+}

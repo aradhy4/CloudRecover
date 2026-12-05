@@ -20,6 +20,12 @@ Last updated: 2026-12-05
 | SEN12MS-CR alignment is measured on unchanged pixels (|Δ RGB| <= 0.05) because there are no masks. Confident > 1 px shifts on textured scenes are excluded. | Unmasked phase correlation locked onto cloud edges (11/120 'suspect' in the smoke test, most ≤ 1 px once restricted). |
 | SEN12MS-CR near-duplicate hashing only on textured clear references. | Saturated / flat previews (thick cloud, snow) all hash alike and would falsely merge scenes. |
 | Classical baselines use only cloudy-image features (no mask) and predict the residual clear − cloudy. | Deployable without ground truth; a zero prediction reproduces the input. RICE-II masks are used only to balance cloud/clear pixel sampling during training. |
+| U-Net predicts a residual (input + correction, zero-initialised head; DSen2-CR-style long skip). The autoencoder keeps a direct sigmoid output. | The direct-output U-Net starts from flat grey and must relearn clear pixels; the residual one starts from the identity mapping. |
+| Losses are always computed in fp32, also under mixed precision. | First standard run diverged: SSIM variance terms cancel in fp16 and corrupted gradients (regression test added). |
+| Standard runs use 100 epochs with patience 25 (was 60 / 12). | The first stable RICE-II U-Net stopped at epoch 19 (best epoch 7) because validation MAE on 4 scenes is noisy; outputs were hazy and worse than the input on 80% of near-clear tiles. Diagnosed from the training curve and visual checks, not from test data. |
+| Weight EMA was tried and disabled (code kept, `ema_decay: null`). | With BatchNorm buffers averaged, the EMA network scored val MAE 0.104 vs 0.050 for the raw weights of the same run (worse than the input): averaged weights and averaged BN statistics do not match. |
+| Every evaluation uses one inference function (`src/inference/reconstruct.py`); `scripts/verify_reconstructions.py` re-computes metrics from it, checks lossless PNG round trips and measures whole 512 px images. | User requirement: displayed images must match reported numbers (the previous project's images did not). |
+| Phase 8 uses the auxiliary Sentinel-2 bands (NIR, red-edge, SWIR, cirrus) of SEN12MS-CR instead of SAR, with the same optical-only vs fusion design. Labelled as a substitute, not SAR. | No Sentinel-1 data available (see above). |
 | Alignment pairs whose shift is unverifiable (featureless scenes) are kept. | 148 RICE-II pairs have unreliable phase-correlation estimates on ocean or flat desert. None is 'suspect' (a confident > 1 px shift on a textured scene). Checkerboard composites showed no visible misalignment. |
 
 ## Phase progress
@@ -29,7 +35,12 @@ Last updated: 2026-12-05
 | 2. Project structure and environment | Done: folders, `configs/default.yaml`, `src/utils` (config, device, seed), requirements, packages installed. |
 | 3. Cleaning and preprocessing (RICE) | Done. SEN12MS-CR loader pending its data. |
 | 4. EDA (RICE) | Done. SAR EDA pending SEN12MS-CR. |
-| 5-15 | Not started. |
+| 4. EDA (SEN12MS-CR optical) | Done (plots 18-23, docs/eda_observations.md section 11). |
+| 5. Classical baselines (RF, XGBoost) | Done (standard run; docs/results_ml_baselines_standard.md). |
+| 6. Autoencoder, U-Net | Code + smoke + verification done; standard runs restarted with a longer schedule (after a PC crash on 2026-12-05). |
+| 7. Cloud segmentation | Code + smoke done; standard run queued after Phase 6. |
+| 8. Auxiliary-input fusion (multispectral, no SAR) | Code + smoke done; standard runs queued after Phase 7. |
+| 9-15 | Not started. |
 
 ## Phase 1 results (measured)
 - RICE-I: 500 cloudy/clear pairs, 512×512 RGB PNG, 0 corrupted, 0 unpaired, no masks.
@@ -68,4 +79,5 @@ Files: `src/visualization/{style,eda,eda_io}.py`, `scripts/run_eda.py`, `scripts
 - Disk: 14 GB free, so the archive cannot be fully extracted. It can be read in place through GDAL `/vsizip/` (tested and works).
 
 ## Open items / blockers
-- SEN12MS-CR Sentinel-1 data is missing. Waiting for the user's decision.
+- SAR (Sentinel-1) not available: Phase 8 runs as a multispectral substitute; SAR-specific parts are limitations.
+- GitHub: private repo aradhy4/CloudRecover; pushed after each phase (datasets, checkpoints and .venv excluded).

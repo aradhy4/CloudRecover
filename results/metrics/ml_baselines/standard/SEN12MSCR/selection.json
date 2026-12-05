@@ -1,0 +1,72 @@
+{
+  "SEN12MSCR/random_forest": {
+    "grid": [
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 50
+      },
+      {
+        "max_depth": 24,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 24,
+        "min_samples_leaf": 50
+      }
+    ],
+    "val_mae": [
+      0.0253439988570107,
+      0.02551903051505444,
+      0.02527969015917002,
+      0.025494421310525324
+    ],
+    "selected": {
+      "max_depth": 24,
+      "min_samples_leaf": 20
+    }
+  },
+  "SEN12MSCR/xgboost": {
+    "grid": [
+      {
+        "max_depth": 6,
+        "learning_rate": 0.05
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.1
+      },
+      {
+        "max_depth": 8,
+        "learning_rate": 0.05
+      },
+      {
+        "max_depth": 8,
+        "learning_rate": 0.1
+      },
+      {
+        "max_depth": 10,
+        "learning_rate": 0.05
+      },
+      {
+        "max_depth": 10,
+        "learning_rate": 0.1
+      }
+    ],
+    "val_mae": [
+      0.026272231712937355,
+      0.026568712666630745,
+      0.025570102035999298,
+      0.02590189129114151,
+      0.025465426966547966,
+      0.02581377513706684
+    ],
+    "selected": {
+      "max_depth": 10,
+      "learning_rate": 0.05
+    }
+  }
+}

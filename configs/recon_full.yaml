@@ -8,6 +8,7 @@ recon:
   lr: 3.0e-4
   weight_decay: 1.0e-4
   grad_clip: 1.0
+  ema_decay: null           # EMA disabled: averaging BatchNorm buffers gave a mismatched net (val MAE 0.104 vs 0.050 raw)
   amp: true
   base: 32
   depth: 4

@@ -1,13 +1,14 @@
 # Phase 7 standard run: cloud segmentation U-Net (RICE-II real masks only).
 seg:
   profile: standard
-  epochs: 80
+  epochs: 100
   warmup_epochs: 2
-  patience: 15               # epochs without val IoU improvement
+  patience: 25               # epochs without val IoU improvement
   batch_size: 8
   lr: 3.0e-4
   weight_decay: 1.0e-4
   grad_clip: 1.0
+  ema_decay: null           # EMA disabled: averaging BatchNorm buffers gave a mismatched net (val MAE 0.104 vs 0.050 raw)
   amp: true
   base: 32
   depth: 4

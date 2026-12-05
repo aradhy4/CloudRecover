@@ -22,9 +22,19 @@ from src.utils.config import PROJECT_ROOT  # noqa: E402
 from src.visualization import style  # noqa: E402
 
 DATASETS = ["RICE1", "RICE2", "SEN12MSCR"]
-ORDER = ["identity", "random_forest", "xgboost", "autoencoder", "unet"]
+ORDER = ["identity", "random_forest", "xgboost", "autoencoder", "unet", "unet_in4_out4", "unet_in13_out4"]
 LABEL = {"identity": "Identity (input)", "random_forest": "Random Forest", "xgboost": "XGBoost",
-         "autoencoder": "Conv. autoencoder", "unet": "U-Net"}
+         "autoencoder": "Conv. autoencoder", "unet": "U-Net", "unet_in4_out4": "U-Net, RGB+NIR in/out",
+         "unet_in13_out4": "U-Net, 13-band in (Phase 8)"}
+
+
+def parse_run(dirname: str) -> tuple[str, str]:
+    """'unet_SEN12MSCR_in13_out4' -> ('unet_in13_out4', 'SEN12MSCR'); 'unet_RICE2' -> ('unet', 'RICE2')."""
+    arch, rest = dirname.split("_", 1)
+    if "_in" in rest:
+        ds, suffix = rest.split("_in", 1)
+        return f"{arch}_in{suffix}", ds
+    return arch, rest
 
 
 def load(profile: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -41,11 +51,11 @@ def load(profile: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         if not (d / "summary.csv").exists():
             continue
         s = pd.read_csv(d / "summary.csv")
-        arch = d.name.split("_")[0]
+        arch, ds_name = parse_run(d.name)
         s["model"] = s.model.where(s.model == "identity", arch)
         frames.append(s[s.model != "identity"] if frames else s)
         c = json.loads((d / "costs.json").read_text())
-        costs.append({"dataset": d.name.split("_", 1)[1], "model": arch, "parameters": f"{c['parameters']:,}",
+        costs.append({"dataset": ds_name, "model": arch, "parameters": f"{c['parameters']:,}",
                       "train_time_s": c["train_time_s"], "inference_ms_per_tile": c["inference_ms_per_tile"],
                       "checkpoint_mb": c["weights_mb"], "device": c["gpu"], "epochs": c["epochs_run"],
                       "best_epoch": c["best_epoch"]})
@@ -97,7 +107,7 @@ def main() -> None:
         fig, axes = plt.subplots(1, len(DATASETS), figsize=(16, 3.6))
         for ax, d in zip(axes, DATASETS):
             for h in runs:
-                arch, ds = h.parent.name.split("_", 1)
+                arch, ds = parse_run(h.parent.name)
                 if ds != d:
                     continue
                 H = pd.read_csv(h)

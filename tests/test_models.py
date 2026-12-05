@@ -106,3 +106,21 @@ def test_loss_is_fp32_under_autocast():
     gamp = torch.autograd.grad(amp, p)[0]
     assert amp.dtype == torch.float32
     assert torch.allclose(ref, amp) and torch.allclose(gref, gamp, rtol=1e-4, atol=1e-8)
+
+
+def test_resume_is_exact_with_ema(tmp_path):
+    dl = lambda: DataLoader(_Toy(), batch_size=4, shuffle=False)  # noqa: E731
+
+    def tr(d, epochs):
+        torch.manual_seed(0)
+        return Trainer(UNet(base=4, depth=2, dropout=0.0), _step, _val, d, torch.device("cpu"), epochs=epochs,
+                       warmup_epochs=1, patience=99, amp=False, ema_decay=0.9)
+    a = tr(tmp_path / "a", 3); a.fit(dl(), dl())
+    b = tr(tmp_path / "b", 3); b.epochs = 2; b.fit(dl(), dl())
+    c = tr(tmp_path / "b", 3); assert c.resume(); c.fit(dl(), dl())
+    for k, v in a.eval_model.state_dict().items():
+        assert torch.allclose(v.float(), c.eval_model.state_dict()[k].float()), k
+    # the checkpoint's "model" entry holds the EMA weights used for evaluation
+    s = torch.load(tmp_path / "a" / "latest.pt", weights_only=False)
+    assert all(torch.equal(s["model"][k], v) for k, v in a.eval_model.state_dict().items())
+    assert not all(torch.equal(s["model"][k], v) for k, v in a.model.state_dict().items())

@@ -89,7 +89,8 @@ def main() -> None:
         trainer = Trainer(model, make_step(SegmentationLoss(L["w_bce"], L["w_dice"])), validate, ck, device,
                           lr=S["lr"], weight_decay=S["weight_decay"], epochs=S["epochs"], warmup_epochs=S["warmup_epochs"],
                           patience=S["patience"], monitor="val_iou", mode="max", grad_clip=S["grad_clip"],
-                          amp=S.get("amp", True), meta={"task": "segmentation", "dataset": "RICE2", "seg_config": S, "seed": seed})
+                          amp=S.get("amp", True), meta={"task": "segmentation", "dataset": "RICE2", "seg_config": S, "seed": seed},
+                          ema_decay=S.get("ema_decay"))
         if args.resume:
             trainer.resume()
         summary = trainer.fit(tl, vl, on_epoch_start=tr.reseed)

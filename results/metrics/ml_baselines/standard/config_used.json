@@ -1,0 +1,45 @@
+{
+  "profile": "standard",
+  "datasets": [
+    "RICE1",
+    "RICE2",
+    "SEN12MSCR"
+  ],
+  "train_images": null,
+  "px_per_image": 2000,
+  "max_train_pixels": 1000000,
+  "selection_pixels": 250000,
+  "val_images": null,
+  "val_px_per_image": 500,
+  "test_images": null,
+  "examples": 4,
+  "rf": {
+    "n_estimators": 60,
+    "max_samples": 0.5,
+    "grid": {
+      "max_depth": [
+        16,
+        24
+      ],
+      "min_samples_leaf": [
+        20,
+        50
+      ]
+    }
+  },
+  "xgb": {
+    "n_estimators": 2000,
+    "early_stopping_rounds": 50,
+    "grid": {
+      "max_depth": [
+        6,
+        8,
+        10
+      ],
+      "learning_rate": [
+        0.05,
+        0.1
+      ]
+    }
+  }
+}

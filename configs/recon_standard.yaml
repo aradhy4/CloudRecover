@@ -1,13 +1,14 @@
 # Phase 6 standard run (RTX 4060 8 GB): all training data, bounded epochs.
 recon:
   profile: standard
-  epochs: 60
+  epochs: 100
   warmup_epochs: 2
-  patience: 12               # epochs without val MAE improvement before stopping
+  patience: 25               # epochs without val MAE improvement before stopping
   batch_size: 8
   lr: 3.0e-4
   weight_decay: 1.0e-4
   grad_clip: 1.0
+  ema_decay: null           # EMA disabled: averaging BatchNorm buffers gave a mismatched net (val MAE 0.104 vs 0.050 raw)
   amp: true
   base: 32                   # U-Net channels 32-64-128-256, bottleneck 512
   depth: 4

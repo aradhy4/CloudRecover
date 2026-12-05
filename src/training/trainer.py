@@ -1,6 +1,8 @@
 """Generic training loop shared by reconstruction, segmentation and refinement models.
 
 Features: AdamW, linear warm-up + cosine decay, mixed precision (CUDA), gradient clipping,
+optional exponential moving average (EMA) of the weights (validated, checkpointed and evaluated instead
+of the raw weights; Polyak averaging smooths epoch-to-epoch noise on small validation sets),
 early stopping on a validation metric, best/latest checkpoints with full state (model, optimiser,
 scheduler, scaler, RNG states, history) and exact resume, per-epoch CSV log.
 
@@ -40,7 +42,7 @@ class Trainer:
     def __init__(self, model: torch.nn.Module, step_fn: Callable, validate_fn: Callable, out_dir: str | Path,
                  device: torch.device, lr: float = 3e-4, weight_decay: float = 1e-4, epochs: int = 50,
                  warmup_epochs: int = 2, patience: int = 10, monitor: str = "val_mae", mode: str = "min",
-                 grad_clip: float = 1.0, amp: bool = True, meta: dict | None = None):
+                 grad_clip: float = 1.0, amp: bool = True, meta: dict | None = None, ema_decay: float | None = None):
         self.model, self.step_fn, self.validate_fn = model.to(device), step_fn, validate_fn
         self.device, self.epochs, self.patience = device, epochs, patience
         self.monitor, self.mode, self.grad_clip = monitor, mode, grad_clip
@@ -57,10 +59,19 @@ class Trainer:
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.amp)
         self.epoch, self.best, self.bad_epochs, self.history = 0, None, 0, []
         self.meta = meta or {}
+        self.ema = None
+        if ema_decay:
+            from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
+            self.ema = AveragedModel(self.model, multi_avg_fn=get_ema_multi_avg_fn(ema_decay), use_buffers=True)
+
+    @property
+    def eval_model(self) -> torch.nn.Module:
+        return self.ema.module if self.ema is not None else self.model
 
     # ------------------------------------------------------------------ checkpoints
     def _state(self) -> dict:
-        return {"model": self.model.state_dict(), "optimizer": self.opt.state_dict(), "scheduler": self.sched.state_dict(),
+        return {"model": self.eval_model.state_dict(), "raw_model": self.model.state_dict(),
+                "ema": self.ema.state_dict() if self.ema is not None else None, "optimizer": self.opt.state_dict(), "scheduler": self.sched.state_dict(),
                 "scaler": self.scaler.state_dict(), "epoch": self.epoch, "best": self.best, "bad_epochs": self.bad_epochs,
                 "history": self.history, "rng": _rng_state(), "meta": self.meta,
                 "model_config": getattr(self.model, "config", None)}
@@ -77,7 +88,9 @@ class Trainer:
         if not p.exists():
             return False
         s = torch.load(p, map_location=self.device, weights_only=False)
-        self.model.load_state_dict(s["model"]); self.opt.load_state_dict(s["optimizer"])
+        self.model.load_state_dict(s.get("raw_model", s["model"])); self.opt.load_state_dict(s["optimizer"])
+        if self.ema is not None and s.get("ema") is not None:
+            self.ema.load_state_dict(s["ema"])
         self.sched.load_state_dict(s["scheduler"]); self.scaler.load_state_dict(s["scaler"])
         self.epoch, self.best, self.bad_epochs, self.history = s["epoch"], s["best"], s["bad_epochs"], s["history"]
         _set_rng_state(s["rng"])
@@ -109,16 +122,18 @@ class Trainer:
                 self.scaler.unscale_(self.opt)
                 gnorm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.grad_clip)
                 self.scaler.step(self.opt); self.scaler.update()
+                if self.ema is not None:
+                    self.ema.update_parameters(self.model)
                 for k, v in {"loss": float(loss.detach()), "grad_norm": float(gnorm), **parts}.items():
                     logs[k] = logs.get(k, 0.0) + v
                 n += 1
             train_time = time.time() - t0
             lr = self.opt.param_groups[0]["lr"]
             self.sched.step()
-            self.model.eval()
+            self.eval_model.eval()
             t1 = time.time()
             with torch.no_grad():
-                val = self.validate_fn(self.model, val_loader, self.device)
+                val = self.validate_fn(self.eval_model, val_loader, self.device)
             rec = {"epoch": self.epoch + 1, "lr": lr, **{f"train_{k}": v / max(n, 1) for k, v in logs.items()},
                    **val, "train_time_s": round(train_time, 1), "val_time_s": round(time.time() - t1, 1)}
             self.epoch += 1

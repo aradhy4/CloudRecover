@@ -1,0 +1,89 @@
+{
+  "run": "unet_RICE2",
+  "dataset": "RICE2",
+  "tiles_checked": 6,
+  "max_abs_diff_vs_reported": {
+    "whole_mae": 2.8011527319904417e-08,
+    "whole_rmse": 2.2457732541669717e-08,
+    "whole_ssim": 1.0746952106011065e-08,
+    "whole_psnr": 6.207465681029589e-06
+  },
+  "consistent": true,
+  "png_roundtrip_max_error": 0.0014558317614536687,
+  "png_quantisation_bound": 0.00196078431372549,
+  "png_ok": true,
+  "full_image_metrics": [
+    {
+      "model": "full_image",
+      "region": "whole",
+      "images": 106,
+      "mae": 0.07128,
+      "psnr": 22.66975,
+      "ssim": 0.75835
+    },
+    {
+      "model": "full_image",
+      "region": "cloud",
+      "images": 102,
+      "mae": 0.13083,
+      "psnr": 18.15161,
+      "ssim": 0.53148
+    },
+    {
+      "model": "full_image",
+      "region": "clear",
+      "images": 105,
+      "mae": 0.0235,
+      "psnr": 31.63884,
+      "ssim": 0.87746
+    },
+    {
+      "model": "identity",
+      "region": "whole",
+      "images": 106,
+      "mae": 0.07145,
+      "psnr": 22.66098,
+      "ssim": 0.7582
+    },
+    {
+      "model": "identity",
+      "region": "cloud",
+      "images": 102,
+      "mae": 0.13179,
+      "psnr": 18.13443,
+      "ssim": 0.53107
+    },
+    {
+      "model": "identity",
+      "region": "clear",
+      "images": 105,
+      "mae": 0.02321,
+      "psnr": 31.75058,
+      "ssim": 0.87749
+    },
+    {
+      "model": "stitched_tiles",
+      "region": "whole",
+      "images": 106,
+      "mae": 0.07128,
+      "psnr": 22.66974,
+      "ssim": 0.75835
+    },
+    {
+      "model": "stitched_tiles",
+      "region": "cloud",
+      "images": 102,
+      "mae": 0.13083,
+      "psnr": 18.1516,
+      "ssim": 0.53148
+    },
+    {
+      "model": "stitched_tiles",
+      "region": "clear",
+      "images": 105,
+      "mae": 0.0235,
+      "psnr": 31.63886,
+      "ssim": 0.87746
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "run": "unet_SEN12MSCR_in13_out4",
+  "parameters": 1944068,
+  "checkpoint_mb": 23.43,
+  "weights_mb": 7.79,
+  "best_epoch": 2,
+  "epochs_run": 2,
+  "best_val_mae": 0.09875259548425674,
+  "train_time_s": 5.2,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "test_tiles": 4,
+  "inference_ms_per_tile": 9.28,
+  "best": 0.09875259548425674,
+  "monitor": "val_mae",
+  "total_train_time_s": 5.2
+}
