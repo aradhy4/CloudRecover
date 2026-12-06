@@ -1,0 +1,11 @@
+device cuda | unet_seg_RICE2_fold1of3 | profile standard | parameters 7,763,041
+resumed from C:\Users\annuk\Downloads\CloudRecover\checkpoints\seg\standard\unet_seg_RICE2_fold1of3\latest.pt at epoch 24 (best val_iou = 0.6246392199015034)
+epoch  25 lr 2.65e-04 loss 0.9227 val_iou 0.4956 val_f1 0.6627 val_auc 0.8320 [16s+8s]
+epoch  26 lr 2.62e-04 loss 0.9170 val_iou 0.5700 val_f1 0.7261 val_auc 0.8722 [4s+3s]
+epoch  27 lr 2.59e-04 loss 0.8866 val_iou 0.4634 val_f1 0.6333 val_auc 0.8440 [4s+3s]
+epoch  28 lr 2.55e-04 loss 0.8711 val_iou 0.5739 val_f1 0.7293 val_auc 0.8682 [4s+3s]
+epoch  29 lr 2.52e-04 loss 0.8728 val_iou 0.4712 val_f1 0.6406 val_auc 0.7987 [4s+3s]
+epoch  30 lr 2.48e-04 loss 0.8512 val_iou 0.5810 val_f1 0.7350 val_auc 0.8661 [4s+3s]
+epoch  31 lr 2.45e-04 loss 0.8485 val_iou 0.5894 val_f1 0.7417 val_auc 0.8436 [4s+3s]
+early stopping: no improvement in 25 epochs
+fold model trained ({'epochs_run': 31, 'best': 0.6246392199015034, 'monitor': 'val_iou', 'total_train_time_s': 171.7}); the test split is not used by fold models

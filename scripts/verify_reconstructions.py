@@ -33,7 +33,11 @@ from src.utils.config import PROJECT_ROOT  # noqa: E402
 from src.utils.device import get_device  # noqa: E402
 
 BANDS_FOR = {3: "rgb", 4: "rgbn", 13: "all_rgbn_first"}
-TOL = {"whole_mae": 1e-5, "whole_rmse": 1e-5, "whole_ssim": 1e-4, "whole_psnr": 1e-3}
+# Tolerance = half of the last reported digit (MAE/RMSE/SSIM 4 decimals, PSNR 2 decimals), so a pass guarantees
+# that every reported number is reproduced exactly. Re-running inference on the GPU differs by up to ~4e-5 MAE /
+# 2e-3 dB from the batched evaluation (cuDNN picks different kernels for batch vs single images). The first
+# tolerances (1e-5 / 1e-3 dB), set on smoke models, flagged these float differences on the standard runs (2026-12-05).
+TOL = {"whole_mae": 5e-5, "whole_rmse": 5e-5, "whole_ssim": 5e-5, "whole_psnr": 5e-3}
 
 
 def verify_run(run_dir: Path, profile: str, n_tiles: int, n_full: int, device) -> dict:

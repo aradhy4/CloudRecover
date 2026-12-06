@@ -1,6 +1,6 @@
 # CloudRecover: Project Status
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Decisions log
 | Decision | Reason |
@@ -27,20 +27,41 @@ Last updated: 2026-12-05
 | Every evaluation uses one inference function (`src/inference/reconstruct.py`); `scripts/verify_reconstructions.py` re-computes metrics from it, checks lossless PNG round trips and measures whole 512 px images. | User requirement: displayed images must match reported numbers (the previous project's images did not). |
 | Phase 8 uses the auxiliary Sentinel-2 bands (NIR, red-edge, SWIR, cirrus) of SEN12MS-CR instead of SAR, with the same optical-only vs fusion design. Labelled as a substitute, not SAR. | No Sentinel-1 data available (see above). |
 | Alignment pairs whose shift is unverifiable (featureless scenes) are kept. | 148 RICE-II pairs have unreliable phase-correlation estimates on ocean or flat desert. None is 'suspect' (a confident > 1 px shift on a textured scene). Checkerboard composites showed no visible misalignment. |
+| Two optional runs skipped (2026-12-05, user decision to save about 2 h): the convolutional autoencoder on SEN12MS-CR, and the RGB+NIR -> RGB+NIR multispectral variant. | The autoencoder baseline is already compared on RICE-I and RICE-II. The 13-band -> RGB+NIR model still covers the auxiliary-input comparison (ablation F) and NDVI. No result is reported for either skipped run. |
+| Verification tolerance set to half of the last reported digit (MAE/RMSE/SSIM 5e-5, PSNR 0.005 dB). | Standard-run re-inference differed by at most 3.5e-5 MAE / 0.002 dB from the batched evaluation (GPU kernel choice), above the 1e-5 / 0.001 dB tolerances chosen on smoke models. Below half a reported digit, no reported number can change. |
+| Resume restores RNG states on the CPU (`src/training/trainer.py`). | `map_location` moved the saved RNG tensors to the GPU and `torch.set_rng_state` rejected them, so every `--resume` of a finished fold crashed (2026-12-05). Seg fold 1, which had stopped at epoch 24 during the RAM crash, was resumed and early-stopped with no improvement (best checkpoint still its epoch 6), so the stage-1 data and refiners trained before the fix used the final fold models. |
+| The deployed CloudRecover configuration is chosen on **validation** MAE among C (stage-1 soft blend), D and G (refinement). The standard run selects **C**; refinement is reported as a negative ablation result. | Validation MAE: C 0.0431, D 0.0513, G 0.0549. Cause, diagnosed on train/val only: the out-of-fold stage-1 estimates the refiner trains on are much weaker than the main models' (initial-estimate MAE 0.063 on train OOF vs 0.043 on val; mask IoU 0.42 vs 0.53), because each fold model must generalise to unseen scenes from only 10 training scene groups. The refiner learns large corrections that overshoot at test time. The choice was made before the test split was used. |
 
 ## Phase progress
 | Phase | Status |
 |---|---|
-| 1. Dataset and hardware inspection | RICE-I and RICE-II done. SEN12MS-CR pending (download in progress). |
-| 2. Project structure and environment | Done: folders, `configs/default.yaml`, `src/utils` (config, device, seed), requirements, packages installed. |
-| 3. Cleaning and preprocessing (RICE) | Done. SEN12MS-CR loader pending its data. |
-| 4. EDA (RICE) | Done. SAR EDA pending SEN12MS-CR. |
-| 4. EDA (SEN12MS-CR optical) | Done (plots 18-23, docs/eda_observations.md section 11). |
-| 5. Classical baselines (RF, XGBoost) | Done (standard run; docs/results_ml_baselines_standard.md). |
-| 6. Autoencoder, U-Net | Code + smoke + verification done; standard runs restarted with a longer schedule (after a PC crash on 2026-12-05). |
-| 7. Cloud segmentation | Code + smoke done; standard run queued after Phase 6. |
-| 8. Auxiliary-input fusion (multispectral, no SAR) | Code + smoke done; standard runs queued after Phase 7. |
-| 9-15 | Not started. |
+| 1. Dataset and hardware inspection | Done (RICE-I, RICE-II, SEN12MS-CR). |
+| 2. Project structure and environment | Done. |
+| 3. Cleaning and preprocessing | Done (RICE and SEN12MS-CR). |
+| 4. EDA | Done (RICE and SEN12MS-CR optical). |
+| 5. Classical baselines (RF, XGBoost) | Done. |
+| 6. Autoencoder, U-Net | Done (standard). Autoencoder on SEN12MS-CR skipped (user decision). Verification passed for every run. |
+| 7. Cloud segmentation | Done (standard). |
+| 8. Auxiliary-input fusion (multispectral, no SAR) | Done: 13 bands -> RGB+NIR. RGB+NIR -> RGB+NIR skipped (user decision). |
+| 9. MC Dropout uncertainty (T = 5/10/20/30) | Done. |
+| 10. Uncertainty-guided refinement | Done; did not improve validation error (negative result, see decisions). |
+| 11. Reliability maps | Done (calibrated on validation). |
+| 12. Ablation A-G | Done (F = Phase 8). |
+| 13. Robustness | Done. |
+| 14. NDVI | Done. |
+| 15. GUI, notebooks, README, report, tests | Done: 7-page Streamlit GUI, notebooks 01-07 executed, `docs/results_standard_final.md`, 54 tests pass. |
+
+## Final results (standard profile, test splits; full tables in docs/results_standard_final.md)
+- Reconstruction, whole-image MAE (identity / U-Net / autoencoder / RF / XGBoost):
+  RICE-II 0.0715 / 0.0504 / 0.0790 / 0.0641 / 0.0611; RICE-I 0.1257 / 0.0347 / 0.0567 / 0.0477 / 0.0494;
+  SEN12MS-CR 0.1198 / 0.0208 / skipped / 0.0234 / 0.0243.
+- CloudRecover final (row C) on RICE-II test: MAE 0.0393, PSNR 28.04 dB, SSIM 0.846; cloud / clear MAE 0.0593 / 0.0224
+  (identity 0.1266 / 0.0239). The true-mask upper bound reaches MAE 0.0390.
+- Segmentation (RICE-II test, threshold 0.482 from validation): IoU 0.642, Dice 0.782, ROC-AUC 0.911; thin-cloud recall 0.438, thick 0.956.
+- Reliability classes (test pixels): high 25.0% of pixels, observed mean error 0.015; medium 72.8%, 0.046; low 2.2%, 0.079 (99.96% inside true cloud).
+  Spearman(error, std) 0.54. Gaussian intervals over-cover after scaling (93% at nominal 50%), because clear pixels have near-zero std but carry about 0.02 surface-change error.
+- 13-band -> RGB+NIR model on SEN12MS-CR: RGB MAE 0.0207 (RGB-only 0.0208); NDVI MAE 0.125 vs 0.178 for the cloudy input.
+- Cross-dataset (RICE-I model on RICE-II and vice versa): worse than the cloudy input; the models do not transfer between the two RICE domains.
 
 ## Phase 1 results (measured)
 - RICE-I: 500 cloudy/clear pairs, 512×512 RGB PNG, 0 corrupted, 0 unpaired, no masks.
@@ -80,4 +101,5 @@ Files: `src/visualization/{style,eda,eda_io}.py`, `scripts/run_eda.py`, `scripts
 
 ## Open items / blockers
 - SAR (Sentinel-1) not available: Phase 8 runs as a multispectral substitute; SAR-specific parts are limitations.
-- GitHub: private repo aradhy4/CloudRecover; pushed after each phase (datasets, checkpoints and .venv excluded).
+- GitHub: private repo aradhy4/CloudRecover (datasets, checkpoints and .venv excluded).
+- Project complete on the standard profile. Remaining limitations are listed in README section 25.

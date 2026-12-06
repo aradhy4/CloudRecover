@@ -1,0 +1,21 @@
+=== unet RICE2 17:41:29
+exit 0 17:57:53
+  identity  whole     424 0.0715 24.0326 0.7582     0.5766
+unet_RICE2  whole     424 0.0504 25.8332 0.8397     0.8824
+=== autoencoder RICE2 17:57:53
+exit 0 18:10:20
+         identity  whole     424 0.0715 24.0326 0.7582     0.5766
+autoencoder_RICE2  whole     424 0.0790 22.2476 0.8077     0.6686
+=== unet RICE1 18:10:20
+exit 0 18:23:20
+  identity  whole     288 0.1257 17.7716 0.7660     0.4213
+unet_RICE1  whole     288 0.0347 28.5969 0.9349     0.9302
+=== autoencoder RICE1 18:23:20
+exit 0 18:36:51
+         identity  whole     288 0.1257 17.7716 0.766     0.4213
+autoencoder_RICE1  whole     288 0.0567 23.5190 0.615     0.8386
+=== unet SEN12MSCR 18:36:52
+exit 0 20:00:04
+      identity  whole    1186 0.1198 20.5665 0.7107   -25.7589
+unet_SEN12MSCR  whole    1186 0.0208 32.4302 0.9136     0.4406
+=== autoencoder SEN12MSCR 20:00:04

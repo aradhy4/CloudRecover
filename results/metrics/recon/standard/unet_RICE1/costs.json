@@ -1,0 +1,16 @@
+{
+  "run": "unet_RICE1",
+  "parameters": 7763107,
+  "checkpoint_mb": 93.3,
+  "weights_mb": 31.08,
+  "best_epoch": 57,
+  "epochs_run": 82,
+  "best_val_mae": 0.03422369496731818,
+  "train_time_s": 362.3,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "test_tiles": 288,
+  "inference_ms_per_tile": 7.17,
+  "best": 0.03422369496731818,
+  "monitor": "val_mae",
+  "total_train_time_s": 517.7
+}

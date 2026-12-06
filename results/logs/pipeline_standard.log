@@ -1,0 +1,102 @@
+validation MAE of final-configuration candidates: {'C': 0.04310418495851505, 'D': 0.05130559845137914, 'G': 0.054924027198029836} -> selected C (stage1)
+validation: scale 334.000, val pixels 536576
+  test 25/106
+  test 50/106
+  test 75/106
+  test 100/106
+     row                                               description region  images    mae    psnr   ssim  pooled_r2
+       A                                                     U-Net  whole     424 0.0504 25.8955 0.8399     0.8848
+       A                                                     U-Net  cloud     379 0.0605 24.1028 0.7512     0.6919
+       A                                                     U-Net  clear     405 0.0385 28.0423 0.8833     0.9578
+       B                                      + soft mask guidance  whole     424 0.0393 28.0561 0.8463     0.8994
+       B                                      + soft mask guidance  cloud     379 0.0591 24.2883 0.7276     0.6860
+       B                                      + soft mask guidance  clear     405 0.0225 32.5647 0.8964     0.9808
+       C                                         + MC Dropout mean  whole     424 0.0393 28.0368 0.8460     0.8990
+       C                                         + MC Dropout mean  cloud     379 0.0593 24.2497 0.7267     0.6841
+       C                                         + MC Dropout mean  clear     405 0.0224 32.5759 0.8963     0.9809
+       D                       + refinement (no uncertainty input)  whole     424 0.0452 26.8646 0.8183     0.8539
+       D                       + refinement (no uncertainty input)  cloud     379 0.0714 22.6739 0.6601     0.5202
+       D                       + refinement (no uncertainty input)  clear     405 0.0222 32.2349 0.8848     0.9814
+       E           + uncertainty-guided refinement, no final blend  whole     424 0.1653 15.9037 0.4034     0.0571
+       E           + uncertainty-guided refinement, no final blend  cloud     379 0.1388 17.2821 0.4671     0.0936
+       E           + uncertainty-guided refinement, no final blend  clear     405 0.1785 15.4091 0.3157     0.0198
+       G             + uncertainty-guided refinement + final blend  whole     424 0.0536 25.6802 0.8094     0.8039
+       G             + uncertainty-guided refinement + final blend  cloud     379 0.0805 21.9810 0.6564     0.3763
+       G             + uncertainty-guided refinement + final blend  clear     405 0.0298 29.9669 0.8695     0.9672
+   final CloudRecover final (configuration selected on validation)  whole     424 0.0393 28.0368 0.8460     0.8990
+   final CloudRecover final (configuration selected on validation)  cloud     379 0.0593 24.2497 0.7267     0.6841
+   final CloudRecover final (configuration selected on validation)  clear     405 0.0224 32.5759 0.8963     0.9809
+  oracle                     U-Net + true-mask blend (upper bound)  whole     424 0.0390 28.1583 0.8297     0.8993
+  oracle                     U-Net + true-mask blend (upper bound)  cloud     379 0.0605 24.1028 0.7046     0.6919
+  oracle                     U-Net + true-mask blend (upper bound)  clear     405 0.0239 31.9753 0.8574     0.9783
+identity                                          identity (input)  whole     424 0.0715 24.0326 0.7582     0.5766
+identity                                          identity (input)  cloud     379 0.1266 18.5866 0.5218    -0.4720
+identity                                          identity (input)  clear     405 0.0239 31.9753 0.8692     0.9783
+   model  thin_mae  thick_mae  thin_px  thick_px
+       A    0.0443     0.0895  3400110   6610806
+       B    0.0374     0.0926  3400110   6610806
+       C    0.0373     0.0930  3400110   6610806
+       D    0.0415     0.1172  3400110   6610806
+       E    0.1141     0.1434  3400110   6610806
+       G    0.0420     0.1304  3400110   6610806
+   final    0.0373     0.0930  3400110   6610806
+  oracle    0.0443     0.0895  3400110   6610806
+identity    0.0458     0.2250  3400110   6610806
+{
+ "final_row": "C",
+ "final_stage": "stage1",
+ "val_mae_candidates": {
+  "C": 0.04310418495851505,
+  "D": 0.05130559845137914,
+  "G": 0.054924027198029836
+ },
+ "T": 5,
+ "spearman": 0.541229089321287,
+ "pearson": 0.41209614276885986,
+ "ause": 0.2384666754305363,
+ "aurg": 0.4334893423318862,
+ "scale_from_val": 334.00018310546875,
+ "coverage_raw": {
+  "0.50": 0.041780291863207544,
+  "0.80": 0.0791061689268868,
+  "0.90": 0.10114408289111636,
+  "0.95": 0.11946998452240566
+ },
+ "coverage_calibrated": {
+  "0.50": 0.9301942069575472,
+  "0.80": 0.9713841084414309,
+  "0.90": 0.9805854461477987,
+  "0.95": 0.9855542452830188
+ },
+ "reliability_classes": [
+  {
+   "reliability": "high",
+   "pixel_share": 0.24986411040683962,
+   "mean_abs_error": 0.014968554489314556,
+   "share_in_true_cloud": 0.0562197538830253
+  },
+  {
+   "reliability": "medium",
+   "pixel_share": 0.7283520968455188,
+   "mean_abs_error": 0.04641784355044365,
+   "share_in_true_cloud": 0.44466580021692864
+  },
+  {
+   "reliability": "low",
+   "pixel_share": 0.02178379274764151,
+   "mean_abs_error": 0.07878010720014572,
+   "share_in_true_cloud": 0.9995770776062592
+  }
+ ],
+ "thresholds": {
+  "high_max_expected_error": 0.03,
+  "low_min_expected_error": 0.08
+ },
+ "costs_ms_per_512px_image": {
+  "segmentation": 15.4,
+  "unet_deterministic": 16.0,
+  "unet_mc_T5": 75.4,
+  "full_pipeline": 106.7
+ },
+ "refiner_parameters": 7764547
+}

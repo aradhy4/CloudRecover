@@ -1,0 +1,16 @@
+{
+  "run": "autoencoder_RICE1",
+  "parameters": 9494147,
+  "checkpoint_mb": 114.07,
+  "weights_mb": 38.0,
+  "best_epoch": 84,
+  "epochs_run": 100,
+  "best_val_mae": 0.05282572854923297,
+  "train_time_s": 452.7,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "test_tiles": 288,
+  "inference_ms_per_tile": 4.85,
+  "best": 0.05282572854923297,
+  "monitor": "val_mae",
+  "total_train_time_s": 523.9
+}

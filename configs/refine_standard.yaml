@@ -1,0 +1,17 @@
+# Phase 10 standard: uncertainty-guided refinement U-Net (RICE-II), trained on out-of-fold stage-1 predictions.
+refine:
+  profile: standard
+  stage1_profile: standard
+  epochs: 100
+  warmup_epochs: 2
+  patience: 25
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  amp: true
+  base: 32
+  dropout: 0.1                # MC Dropout after refinement (recomputed uncertainty)
+  loss: {w_l1: 1.0, w_ssim: 0.2, w_cloud: 1.0}
+  train_images: null
+  val_images: null

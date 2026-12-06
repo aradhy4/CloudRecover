@@ -1,0 +1,304 @@
+{
+ "cross_dataset": [
+  {
+   "dataset": "RICE1",
+   "model": "identity",
+   "tiles": 12,
+   "mae": 0.1241,
+   "psnr": 17.1301,
+   "ssim": 0.7257
+  },
+  {
+   "dataset": "RICE1",
+   "model": "unet_RICE1",
+   "tiles": 12,
+   "mae": 0.124,
+   "psnr": 17.1368,
+   "ssim": 0.7257
+  },
+  {
+   "dataset": "RICE1",
+   "model": "unet_RICE2 (cross)",
+   "tiles": 12,
+   "mae": 0.1225,
+   "psnr": 17.2373,
+   "ssim": 0.7265
+  },
+  {
+   "dataset": "RICE2",
+   "model": "identity",
+   "tiles": 12,
+   "mae": 0.0673,
+   "psnr": 20.7397,
+   "ssim": 0.7262
+  },
+  {
+   "dataset": "RICE2",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 12,
+   "mae": 0.0672,
+   "psnr": 20.747,
+   "ssim": 0.7262
+  },
+  {
+   "dataset": "RICE2",
+   "model": "unet_RICE2",
+   "tiles": 12,
+   "mae": 0.0669,
+   "psnr": 20.8107,
+   "ssim": 0.7266
+  }
+ ],
+ "rice2_thin_thick": [
+  {
+   "model": "identity",
+   "thin_mae": 0.0478,
+   "thick_mae": 0.1856,
+   "thin_pixels": 106639,
+   "thick_pixels": 223911
+  },
+  {
+   "model": "unet_RICE1 (cross)",
+   "thin_mae": 0.0477,
+   "thick_mae": 0.1854,
+   "thin_pixels": 106639,
+   "thick_pixels": 223911
+  },
+  {
+   "model": "unet_RICE2",
+   "thin_mae": 0.0466,
+   "thick_mae": 0.1834,
+   "thin_pixels": 106639,
+   "thick_pixels": 223911
+  }
+ ],
+ "rice2_by_coverage": [
+  {
+   "coverage_bin": "0-20%",
+   "model": "identity",
+   "tiles": 1,
+   "whole_mae": 0.0123,
+   "cloud_mae": 0.0548,
+   "clear_mae": 0.0093
+  },
+  {
+   "coverage_bin": "0-20%",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 1,
+   "whole_mae": 0.0123,
+   "cloud_mae": 0.0548,
+   "clear_mae": 0.0093
+  },
+  {
+   "coverage_bin": "0-20%",
+   "model": "unet_RICE2",
+   "tiles": 1,
+   "whole_mae": 0.0134,
+   "cloud_mae": 0.0535,
+   "clear_mae": 0.0106
+  },
+  {
+   "coverage_bin": "20-40%",
+   "model": "identity",
+   "tiles": 6,
+   "whole_mae": 0.0452,
+   "cloud_mae": 0.1198,
+   "clear_mae": 0.0132
+  },
+  {
+   "coverage_bin": "20-40%",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 6,
+   "whole_mae": 0.0452,
+   "cloud_mae": 0.1197,
+   "clear_mae": 0.0131
+  },
+  {
+   "coverage_bin": "20-40%",
+   "model": "unet_RICE2",
+   "tiles": 6,
+   "whole_mae": 0.0452,
+   "cloud_mae": 0.1181,
+   "clear_mae": 0.0138
+  },
+  {
+   "coverage_bin": "40-60%",
+   "model": "identity",
+   "tiles": 3,
+   "whole_mae": 0.0795,
+   "cloud_mae": 0.1337,
+   "clear_mae": 0.0145
+  },
+  {
+   "coverage_bin": "40-60%",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 3,
+   "whole_mae": 0.0794,
+   "cloud_mae": 0.1336,
+   "clear_mae": 0.0145
+  },
+  {
+   "coverage_bin": "40-60%",
+   "model": "unet_RICE2",
+   "tiles": 3,
+   "whole_mae": 0.0788,
+   "cloud_mae": 0.1319,
+   "clear_mae": 0.0152
+  },
+  {
+   "coverage_bin": "60-80%",
+   "model": "identity",
+   "tiles": 2,
+   "whole_mae": 0.1427,
+   "cloud_mae": 0.1782,
+   "clear_mae": 0.0281
+  },
+  {
+   "coverage_bin": "60-80%",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 2,
+   "whole_mae": 0.1426,
+   "cloud_mae": 0.1781,
+   "clear_mae": 0.028
+  },
+  {
+   "coverage_bin": "60-80%",
+   "model": "unet_RICE2",
+   "tiles": 2,
+   "whole_mae": 0.141,
+   "cloud_mae": 0.1763,
+   "clear_mae": 0.027
+  },
+  {
+   "coverage_bin": "80-100%",
+   "model": "identity",
+   "tiles": 0,
+   "whole_mae": NaN,
+   "cloud_mae": NaN,
+   "clear_mae": NaN
+  },
+  {
+   "coverage_bin": "80-100%",
+   "model": "unet_RICE1 (cross)",
+   "tiles": 0,
+   "whole_mae": NaN,
+   "cloud_mae": NaN,
+   "clear_mae": NaN
+  },
+  {
+   "coverage_bin": "80-100%",
+   "model": "unet_RICE2",
+   "tiles": 0,
+   "whole_mae": NaN,
+   "cloud_mae": NaN,
+   "clear_mae": NaN
+  }
+ ],
+ "perturbations": [
+  {
+   "perturbation": "gain 0.9",
+   "model": "identity",
+   "mae": 0.0595,
+   "psnr": 22.1197,
+   "ssim": 0.754
+  },
+  {
+   "perturbation": "gain 0.9",
+   "model": "unet_RICE1 (cross)",
+   "mae": 0.0595,
+   "psnr": 22.1232,
+   "ssim": 0.754
+  },
+  {
+   "perturbation": "gain 0.9",
+   "model": "unet_RICE2",
+   "mae": 0.0598,
+   "psnr": 22.1201,
+   "ssim": 0.7536
+  },
+  {
+   "perturbation": "gain 1.1",
+   "model": "identity",
+   "mae": 0.0864,
+   "psnr": 19.029,
+   "ssim": 0.6956
+  },
+  {
+   "perturbation": "gain 1.1",
+   "model": "unet_RICE1 (cross)",
+   "mae": 0.0863,
+   "psnr": 19.0369,
+   "ssim": 0.6956
+  },
+  {
+   "perturbation": "gain 1.1",
+   "model": "unet_RICE2",
+   "mae": 0.0845,
+   "psnr": 19.1387,
+   "ssim": 0.6965
+  },
+  {
+   "perturbation": "noise 0.01",
+   "model": "identity",
+   "mae": 0.0691,
+   "psnr": 20.6331,
+   "ssim": 0.6663
+  },
+  {
+   "perturbation": "noise 0.01",
+   "model": "unet_RICE1 (cross)",
+   "mae": 0.069,
+   "psnr": 20.64,
+   "ssim": 0.6663
+  },
+  {
+   "perturbation": "noise 0.01",
+   "model": "unet_RICE2",
+   "mae": 0.0685,
+   "psnr": 20.7037,
+   "ssim": 0.6667
+  },
+  {
+   "perturbation": "noise 0.03",
+   "model": "identity",
+   "mae": 0.0769,
+   "psnr": 19.9986,
+   "ssim": 0.4095
+  },
+  {
+   "perturbation": "noise 0.03",
+   "model": "unet_RICE1 (cross)",
+   "mae": 0.0769,
+   "psnr": 20.0043,
+   "ssim": 0.4096
+  },
+  {
+   "perturbation": "noise 0.03",
+   "model": "unet_RICE2",
+   "mae": 0.0762,
+   "psnr": 20.0646,
+   "ssim": 0.4098
+  },
+  {
+   "perturbation": "none",
+   "model": "identity",
+   "mae": 0.0673,
+   "psnr": 20.7397,
+   "ssim": 0.7262
+  },
+  {
+   "perturbation": "none",
+   "model": "unet_RICE1 (cross)",
+   "mae": 0.0672,
+   "psnr": 20.747,
+   "ssim": 0.7262
+  },
+  {
+   "perturbation": "none",
+   "model": "unet_RICE2",
+   "mae": 0.0669,
+   "psnr": 20.8107,
+   "ssim": 0.7266
+  }
+ ]
+}

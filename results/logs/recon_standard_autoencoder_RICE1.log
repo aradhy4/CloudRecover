@@ -1,0 +1,122 @@
+device cuda | autoencoder_RICE1 | profile standard
+parameters: 9,494,147
+train images 349 (per epoch 349), val tiles 316
+epoch   1 lr 1.50e-04 loss 0.2913 val_mae 0.1919 val_psnr 13.6857 val_ssim 0.4401 [16s+5s] *
+epoch   2 lr 3.00e-04 loss 0.2237 val_mae 0.1269 val_psnr 16.8532 val_ssim 0.4783 [5s+2s] *
+epoch   3 lr 3.00e-04 loss 0.2029 val_mae 0.1069 val_psnr 18.0700 val_ssim 0.4903 [5s+2s] *
+epoch   4 lr 3.00e-04 loss 0.1936 val_mae 0.1042 val_psnr 18.4534 val_ssim 0.4936 [5s+2s] *
+epoch   5 lr 3.00e-04 loss 0.1800 val_mae 0.1044 val_psnr 18.1044 val_ssim 0.4836 [5s+2s]
+epoch   6 lr 2.99e-04 loss 0.1768 val_mae 0.0946 val_psnr 19.0528 val_ssim 0.5048 [5s+2s] *
+epoch   7 lr 2.99e-04 loss 0.1772 val_mae 0.1105 val_psnr 17.6159 val_ssim 0.4707 [5s+2s]
+epoch   8 lr 2.98e-04 loss 0.1702 val_mae 0.1005 val_psnr 18.5184 val_ssim 0.5011 [5s+2s]
+epoch   9 lr 2.97e-04 loss 0.1692 val_mae 0.1151 val_psnr 17.7172 val_ssim 0.4959 [5s+2s]
+epoch  10 lr 2.96e-04 loss 0.1724 val_mae 0.1068 val_psnr 18.1690 val_ssim 0.4921 [5s+2s]
+epoch  11 lr 2.95e-04 loss 0.1785 val_mae 0.0945 val_psnr 18.8288 val_ssim 0.5098 [5s+2s] *
+epoch  12 lr 2.94e-04 loss 0.1646 val_mae 0.1252 val_psnr 16.7303 val_ssim 0.4520 [5s+2s]
+epoch  13 lr 2.93e-04 loss 0.1706 val_mae 0.0984 val_psnr 18.7516 val_ssim 0.5056 [5s+2s]
+epoch  14 lr 2.91e-04 loss 0.1734 val_mae 0.1320 val_psnr 16.2846 val_ssim 0.4830 [5s+2s]
+epoch  15 lr 2.89e-04 loss 0.1611 val_mae 0.1062 val_psnr 17.9884 val_ssim 0.5055 [5s+2s]
+epoch  16 lr 2.87e-04 loss 0.1743 val_mae 0.1079 val_psnr 18.1080 val_ssim 0.4993 [5s+2s]
+epoch  17 lr 2.85e-04 loss 0.1681 val_mae 0.1006 val_psnr 18.5444 val_ssim 0.5097 [5s+2s]
+epoch  18 lr 2.83e-04 loss 0.1650 val_mae 0.0988 val_psnr 18.2959 val_ssim 0.5138 [5s+2s]
+epoch  19 lr 2.81e-04 loss 0.1529 val_mae 0.1034 val_psnr 18.4148 val_ssim 0.4955 [5s+2s]
+epoch  20 lr 2.79e-04 loss 0.1619 val_mae 0.0945 val_psnr 19.1332 val_ssim 0.5173 [5s+2s] *
+epoch  21 lr 2.76e-04 loss 0.1625 val_mae 0.0996 val_psnr 18.4845 val_ssim 0.5145 [5s+2s]
+epoch  22 lr 2.74e-04 loss 0.1527 val_mae 0.0847 val_psnr 20.1484 val_ssim 0.5277 [5s+2s] *
+epoch  23 lr 2.71e-04 loss 0.1533 val_mae 0.0894 val_psnr 19.7389 val_ssim 0.5179 [5s+2s]
+epoch  24 lr 2.68e-04 loss 0.1512 val_mae 0.0835 val_psnr 20.0194 val_ssim 0.5240 [5s+2s] *
+epoch  25 lr 2.65e-04 loss 0.1561 val_mae 0.0936 val_psnr 19.6707 val_ssim 0.5296 [5s+2s]
+epoch  26 lr 2.62e-04 loss 0.1504 val_mae 0.0824 val_psnr 20.4118 val_ssim 0.5371 [5s+2s] *
+epoch  27 lr 2.59e-04 loss 0.1469 val_mae 0.0685 val_psnr 21.6753 val_ssim 0.5468 [5s+2s] *
+epoch  28 lr 2.55e-04 loss 0.1521 val_mae 0.0906 val_psnr 19.7658 val_ssim 0.5246 [6s+2s]
+epoch  29 lr 2.52e-04 loss 0.1412 val_mae 0.0702 val_psnr 21.7105 val_ssim 0.5518 [5s+2s]
+epoch  30 lr 2.48e-04 loss 0.1413 val_mae 0.0926 val_psnr 19.5269 val_ssim 0.5321 [5s+2s]
+epoch  31 lr 2.45e-04 loss 0.1443 val_mae 0.1015 val_psnr 18.9487 val_ssim 0.5107 [5s+2s]
+epoch  32 lr 2.41e-04 loss 0.1370 val_mae 0.0855 val_psnr 20.3619 val_ssim 0.5376 [5s+2s]
+epoch  33 lr 2.37e-04 loss 0.1384 val_mae 0.0735 val_psnr 21.4477 val_ssim 0.5576 [5s+2s]
+epoch  34 lr 2.33e-04 loss 0.1390 val_mae 0.0728 val_psnr 21.4491 val_ssim 0.5583 [5s+2s]
+epoch  35 lr 2.29e-04 loss 0.1460 val_mae 0.0644 val_psnr 22.6382 val_ssim 0.5640 [5s+2s] *
+epoch  36 lr 2.25e-04 loss 0.1377 val_mae 0.0687 val_psnr 21.9075 val_ssim 0.5581 [5s+2s]
+epoch  37 lr 2.21e-04 loss 0.1373 val_mae 0.0666 val_psnr 22.4518 val_ssim 0.5668 [5s+2s]
+epoch  38 lr 2.17e-04 loss 0.1363 val_mae 0.0678 val_psnr 22.1539 val_ssim 0.5618 [5s+2s]
+epoch  39 lr 2.13e-04 loss 0.1296 val_mae 0.0746 val_psnr 21.3748 val_ssim 0.5603 [5s+2s]
+epoch  40 lr 2.08e-04 loss 0.1286 val_mae 0.0727 val_psnr 21.4115 val_ssim 0.5522 [5s+2s]
+epoch  41 lr 2.04e-04 loss 0.1320 val_mae 0.0726 val_psnr 21.6395 val_ssim 0.5643 [5s+2s]
+epoch  42 lr 1.99e-04 loss 0.1314 val_mae 0.0734 val_psnr 21.4649 val_ssim 0.5652 [5s+2s]
+epoch  43 lr 1.95e-04 loss 0.1345 val_mae 0.0698 val_psnr 21.8414 val_ssim 0.5738 [5s+2s]
+epoch  44 lr 1.90e-04 loss 0.1245 val_mae 0.0656 val_psnr 22.4526 val_ssim 0.5732 [5s+2s]
+epoch  45 lr 1.86e-04 loss 0.1274 val_mae 0.0664 val_psnr 22.1919 val_ssim 0.5808 [5s+2s]
+epoch  46 lr 1.81e-04 loss 0.1277 val_mae 0.0649 val_psnr 22.5756 val_ssim 0.5795 [5s+2s]
+epoch  47 lr 1.76e-04 loss 0.1359 val_mae 0.0579 val_psnr 23.3382 val_ssim 0.5869 [5s+2s] *
+epoch  48 lr 1.72e-04 loss 0.1260 val_mae 0.0618 val_psnr 22.9412 val_ssim 0.5814 [5s+2s]
+epoch  49 lr 1.67e-04 loss 0.1181 val_mae 0.0598 val_psnr 23.0721 val_ssim 0.5931 [5s+2s]
+epoch  50 lr 1.62e-04 loss 0.1310 val_mae 0.0630 val_psnr 22.7844 val_ssim 0.5830 [5s+2s]
+epoch  51 lr 1.58e-04 loss 0.1199 val_mae 0.0652 val_psnr 22.3207 val_ssim 0.5862 [6s+2s]
+epoch  52 lr 1.53e-04 loss 0.1231 val_mae 0.0631 val_psnr 22.7065 val_ssim 0.5907 [5s+2s]
+epoch  53 lr 1.48e-04 loss 0.1175 val_mae 0.0609 val_psnr 23.0213 val_ssim 0.5981 [5s+2s]
+epoch  54 lr 1.44e-04 loss 0.1182 val_mae 0.0565 val_psnr 23.5978 val_ssim 0.5991 [5s+2s] *
+epoch  55 lr 1.39e-04 loss 0.1160 val_mae 0.0592 val_psnr 23.4301 val_ssim 0.5968 [5s+2s]
+epoch  56 lr 1.34e-04 loss 0.1152 val_mae 0.0619 val_psnr 22.8330 val_ssim 0.5976 [5s+2s]
+epoch  57 lr 1.30e-04 loss 0.1164 val_mae 0.0573 val_psnr 23.5272 val_ssim 0.5980 [5s+2s]
+epoch  58 lr 1.25e-04 loss 0.1220 val_mae 0.0687 val_psnr 22.0855 val_ssim 0.5898 [5s+2s]
+epoch  59 lr 1.20e-04 loss 0.1152 val_mae 0.0671 val_psnr 22.0523 val_ssim 0.5895 [5s+2s]
+epoch  60 lr 1.16e-04 loss 0.1137 val_mae 0.0642 val_psnr 22.7009 val_ssim 0.5970 [5s+2s]
+epoch  61 lr 1.11e-04 loss 0.1139 val_mae 0.0627 val_psnr 22.7502 val_ssim 0.5890 [5s+2s]
+epoch  62 lr 1.07e-04 loss 0.1199 val_mae 0.0628 val_psnr 23.0876 val_ssim 0.5929 [5s+2s]
+epoch  63 lr 1.02e-04 loss 0.1159 val_mae 0.0574 val_psnr 23.6172 val_ssim 0.6057 [5s+2s]
+epoch  64 lr 9.78e-05 loss 0.1117 val_mae 0.0561 val_psnr 23.7127 val_ssim 0.6037 [5s+2s] *
+epoch  65 lr 9.35e-05 loss 0.1150 val_mae 0.0586 val_psnr 23.2330 val_ssim 0.6016 [5s+2s]
+epoch  66 lr 8.92e-05 loss 0.1103 val_mae 0.0572 val_psnr 23.5183 val_ssim 0.6073 [6s+2s]
+epoch  67 lr 8.50e-05 loss 0.1155 val_mae 0.0598 val_psnr 23.0963 val_ssim 0.6016 [5s+2s]
+epoch  68 lr 8.09e-05 loss 0.1079 val_mae 0.0643 val_psnr 22.3750 val_ssim 0.6007 [5s+2s]
+epoch  69 lr 7.68e-05 loss 0.1081 val_mae 0.0582 val_psnr 23.4634 val_ssim 0.6068 [5s+2s]
+epoch  70 lr 7.28e-05 loss 0.1126 val_mae 0.0584 val_psnr 23.5586 val_ssim 0.6066 [6s+2s]
+epoch  71 lr 6.89e-05 loss 0.1112 val_mae 0.0575 val_psnr 23.6951 val_ssim 0.6078 [5s+2s]
+epoch  72 lr 6.51e-05 loss 0.1071 val_mae 0.0550 val_psnr 23.7693 val_ssim 0.6097 [5s+2s] *
+epoch  73 lr 6.13e-05 loss 0.1129 val_mae 0.0547 val_psnr 23.9266 val_ssim 0.6063 [5s+2s] *
+epoch  74 lr 5.77e-05 loss 0.1068 val_mae 0.0549 val_psnr 23.8828 val_ssim 0.6081 [6s+2s]
+epoch  75 lr 5.42e-05 loss 0.1075 val_mae 0.0554 val_psnr 23.7603 val_ssim 0.6069 [5s+2s]
+epoch  76 lr 5.07e-05 loss 0.1096 val_mae 0.0562 val_psnr 23.7539 val_ssim 0.6089 [5s+2s]
+epoch  77 lr 4.74e-05 loss 0.1042 val_mae 0.0600 val_psnr 23.2128 val_ssim 0.5990 [5s+2s]
+epoch  78 lr 4.42e-05 loss 0.1083 val_mae 0.0613 val_psnr 23.0307 val_ssim 0.6011 [5s+2s]
+epoch  79 lr 4.11e-05 loss 0.1059 val_mae 0.0558 val_psnr 23.7922 val_ssim 0.6127 [5s+2s]
+epoch  80 lr 3.81e-05 loss 0.1061 val_mae 0.0587 val_psnr 23.2647 val_ssim 0.6057 [5s+2s]
+epoch  81 lr 3.52e-05 loss 0.1125 val_mae 0.0569 val_psnr 23.6918 val_ssim 0.6098 [5s+2s]
+epoch  82 lr 3.24e-05 loss 0.1064 val_mae 0.0542 val_psnr 24.0049 val_ssim 0.6107 [5s+2s] *
+epoch  83 lr 2.98e-05 loss 0.1067 val_mae 0.0538 val_psnr 23.9524 val_ssim 0.6130 [5s+2s] *
+epoch  84 lr 2.73e-05 loss 0.1022 val_mae 0.0528 val_psnr 24.1276 val_ssim 0.6155 [5s+1s] *
+epoch  85 lr 2.49e-05 loss 0.1028 val_mae 0.0550 val_psnr 23.9178 val_ssim 0.6102 [3s+1s]
+epoch  86 lr 2.27e-05 loss 0.1015 val_mae 0.0562 val_psnr 23.6808 val_ssim 0.6088 [3s+1s]
+epoch  87 lr 2.06e-05 loss 0.1096 val_mae 0.0632 val_psnr 22.6043 val_ssim 0.6007 [3s+2s]
+epoch  88 lr 1.86e-05 loss 0.1046 val_mae 0.0541 val_psnr 24.0000 val_ssim 0.6150 [4s+2s]
+epoch  89 lr 1.67e-05 loss 0.1020 val_mae 0.0535 val_psnr 24.1604 val_ssim 0.6132 [4s+2s]
+epoch  90 lr 1.50e-05 loss 0.1096 val_mae 0.0536 val_psnr 24.1068 val_ssim 0.6128 [4s+2s]
+epoch  91 lr 1.35e-05 loss 0.1076 val_mae 0.0555 val_psnr 23.7619 val_ssim 0.6121 [4s+2s]
+epoch  92 lr 1.21e-05 loss 0.1119 val_mae 0.0587 val_psnr 23.3671 val_ssim 0.6085 [5s+2s]
+epoch  93 lr 1.08e-05 loss 0.1054 val_mae 0.0550 val_psnr 23.9127 val_ssim 0.6107 [5s+2s]
+epoch  94 lr 9.69e-06 loss 0.1059 val_mae 0.0546 val_psnr 23.9693 val_ssim 0.6104 [5s+2s]
+epoch  95 lr 8.71e-06 loss 0.1072 val_mae 0.0554 val_psnr 23.7878 val_ssim 0.6115 [5s+2s]
+epoch  96 lr 7.88e-06 loss 0.1027 val_mae 0.0564 val_psnr 23.6514 val_ssim 0.6091 [5s+2s]
+epoch  97 lr 7.21e-06 loss 0.1014 val_mae 0.0540 val_psnr 24.0342 val_ssim 0.6137 [5s+2s]
+epoch  98 lr 6.68e-06 loss 0.1026 val_mae 0.0541 val_psnr 24.0647 val_ssim 0.6130 [5s+2s]
+epoch  99 lr 6.30e-06 loss 0.1034 val_mae 0.0536 val_psnr 24.0844 val_ssim 0.6125 [5s+2s]
+epoch 100 lr 6.08e-06 loss 0.1020 val_mae 0.0575 val_psnr 23.4989 val_ssim 0.6060 [5s+2s]
+            model region  images    mae    psnr  ssim  pooled_r2
+         identity  whole     288 0.1257 17.7716 0.766     0.4213
+autoencoder_RICE1  whole     288 0.0567 23.5190 0.615     0.8386
+{
+ "run": "autoencoder_RICE1",
+ "parameters": 9494147,
+ "checkpoint_mb": 114.07,
+ "weights_mb": 38.0,
+ "best_epoch": 84,
+ "epochs_run": 100,
+ "best_val_mae": 0.05282572854923297,
+ "train_time_s": 452.7,
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "test_tiles": 288,
+ "inference_ms_per_tile": 4.85,
+ "best": 0.05282572854923297,
+ "monitor": "val_mae",
+ "total_train_time_s": 523.9
+}

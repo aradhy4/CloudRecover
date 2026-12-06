@@ -1,0 +1,18 @@
+device cuda | unet_seg_RICE2_fold2of3 | profile standard | parameters 7,763,041
+Traceback (most recent call last):
+  File "C:\Users\annuk\Downloads\CloudRecover\scripts\train_segmentation.py", line 227, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\annuk\Downloads\CloudRecover\scripts\train_segmentation.py", line 100, in main
+    trainer.resume()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\annuk\Downloads\CloudRecover\src\training\trainer.py", line 96, in resume
+    _set_rng_state(s["rng"])
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\annuk\Downloads\CloudRecover\src\training\trainer.py", line 36, in _set_rng_state
+    random.setstate(s["python"]); np.random.set_state(s["numpy"]); torch.set_rng_state(s["torch"])
+                                                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\annuk\Downloads\CloudRecover\.venv\Lib\site-packages\torch\random.py", line 36, in set_rng_state
+    default_generator.set_state(new_state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: RNG state must be a torch.ByteTensor

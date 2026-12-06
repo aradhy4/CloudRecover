@@ -1,0 +1,2 @@
+run,nir_mae_model,nir_mae_identity,ndvi_mae_model,ndvi_mae_identity
+unet_SEN12MSCR_in13_out4,0.17722107842564583,0.17962124571204185,0.25431468710303307,0.2607399970293045

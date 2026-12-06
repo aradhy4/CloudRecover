@@ -1,0 +1,48 @@
+skip unet SEN12MSCR
+verify phase 6 exit 1
+VERIFICATION FAILED
+=== phase 7 seg 21:07:26
+exit 0
+=== unet SEN12MSCR_in13_out4 21:16:18
+exit 0 22:28:20
+NIR / NDVI MAE (model vs identity): {'nir_mae_model': 0.0483, 'nir_mae_identity': 0.1226, 'ndvi_mae_model': 0.1246, 'ndvi_mae_identity': 0.1781}
+                identity  whole    1186 0.1198 20.5665 0.7107   -25.7589
+unet_SEN12MSCR_in13_out4  whole    1186 0.0207 32.5322 0.9042     0.4176
+=== recon fold 0
+exit 1
+=== seg fold 0
+exit 1
+=== recon fold 1
+exit 1
+=== seg fold 1
+exit 1
+=== recon fold 2
+exit 1
+=== seg fold 2
+exit 1
+=== phase 9 uncertainty 22:29:16
+exit 0
+=== stage 1 22:47:08
+exit 0
+=== refine unc 22:53:29
+exit 0
+=== refine nounc 23:10:26
+exit 0
+=== pipeline eval 23:18:41
+exit 0
+=== robustness 23:23:11
+exit 0
+=== ndvi 23:33:01
+exit 0
+verify all exit 0
+all runs verified
+=== compare 23:40:37
+exit 0
+=== report 23:40:41
+exit 0
+=== notebooks 23:40:43
+exit 0
+=== tests 23:41:40
+exit 0
+54 passed in 34.18s
+all done 23:42:19

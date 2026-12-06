@@ -63,6 +63,8 @@ def main() -> None:
     ap.add_argument("--config", required=True)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--fold", type=int, default=None, help="K-fold: train without this fold's training scenes; no test evaluation")
+    ap.add_argument("--n-folds", type=int, default=3)
     args = ap.parse_args()
     cfg = load_config(args.config)
     S = cfg["seg"]
@@ -70,6 +72,8 @@ def main() -> None:
     set_seed(seed)
     device = get_device(cfg.get("device", "auto"))
     prof, run = S["profile"], "unet_seg_RICE2"
+    if args.fold is not None:
+        run = f"{run}_fold{args.fold}of{args.n_folds}"
     ck = resolve_path(cfg["paths"]["checkpoints"]) / "seg" / prof / run
     out_m = resolve_path(cfg["paths"]["results"]) / "metrics" / "seg" / prof
     out_p = resolve_path(cfg["paths"]["results"]) / "plots" / "seg" / prof
@@ -81,7 +85,8 @@ def main() -> None:
     bs = S["batch_size"]
     summary = {}
     if not args.eval_only:
-        tr = make_dataset("RICE2", "train", augment=True, max_samples=S.get("train_images"), seed=seed)
+        tr = make_dataset("RICE2", "train", augment=True, max_samples=S.get("train_images"), seed=seed,
+                          fold=args.fold, n_folds=args.n_folds)
         va = make_dataset("RICE2", "val", max_samples=S.get("val_images"), seed=seed)
         tl = DataLoader(tr, batch_size=bs, shuffle=True, drop_last=True)
         vl = DataLoader(va, batch_size=bs)
@@ -95,6 +100,9 @@ def main() -> None:
             trainer.resume()
         summary = trainer.fit(tl, vl, on_epoch_start=tr.reseed)
 
+    if args.fold is not None:
+        print(f"fold model trained ({summary}); the test split is not used by fold models")
+        return
     model, state = load_checkpoint_model(ck / "best.pt", lambda **kw: UNet(**kw), device)
     # threshold from validation only
     va = make_dataset("RICE2", "val", max_samples=S.get("val_images"), seed=seed)

@@ -1,0 +1,15 @@
+{
+  "run": "unet_SEN12MSCR_in13_out4",
+  "dataset": "SEN12MSCR",
+  "tiles_checked": 40,
+  "max_abs_diff_vs_reported": {
+    "whole_mae": 2.724882354716157e-06,
+    "whole_rmse": 3.6414856153868524e-06,
+    "whole_ssim": 9.85828965738289e-06,
+    "whole_psnr": 0.0012571737022355478
+  },
+  "consistent": true,
+  "png_roundtrip_max_error": 5.0010085105883784e-05,
+  "png_quantisation_bound": 5e-05,
+  "png_ok": true
+}

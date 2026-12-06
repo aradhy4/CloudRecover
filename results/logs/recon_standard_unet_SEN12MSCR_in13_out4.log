@@ -1,0 +1,80 @@
+device cuda | unet_SEN12MSCR | profile standard
+parameters: 7,766,020
+train images 5361 (per epoch 2000), val tiles 1127
+epoch   1 lr 1.50e-04 loss 0.1165 val_mae 0.0380 val_psnr 28.4534 val_ssim 0.8482 [70s+51s] *
+epoch   2 lr 3.00e-04 loss 0.1000 val_mae 0.0428 val_psnr 27.9840 val_ssim 0.8392 [45s+22s]
+epoch   3 lr 3.00e-04 loss 0.1000 val_mae 0.0312 val_psnr 29.4377 val_ssim 0.8606 [43s+24s] *
+epoch   4 lr 3.00e-04 loss 0.0963 val_mae 0.0290 val_psnr 30.3127 val_ssim 0.8768 [46s+25s] *
+epoch   5 lr 3.00e-04 loss 0.0883 val_mae 0.0317 val_psnr 29.7543 val_ssim 0.8676 [46s+24s]
+epoch   6 lr 2.99e-04 loss 0.0858 val_mae 0.0265 val_psnr 30.9411 val_ssim 0.8828 [46s+24s] *
+epoch   7 lr 2.99e-04 loss 0.0843 val_mae 0.0274 val_psnr 30.5367 val_ssim 0.8816 [47s+23s]
+epoch   8 lr 2.98e-04 loss 0.0819 val_mae 0.0321 val_psnr 29.6145 val_ssim 0.8709 [48s+25s]
+epoch   9 lr 2.97e-04 loss 0.0842 val_mae 0.0297 val_psnr 30.0679 val_ssim 0.8754 [44s+23s]
+epoch  10 lr 2.96e-04 loss 0.0820 val_mae 0.0300 val_psnr 30.3957 val_ssim 0.8791 [43s+25s]
+epoch  11 lr 2.95e-04 loss 0.0815 val_mae 0.0284 val_psnr 30.4464 val_ssim 0.8845 [44s+25s]
+epoch  12 lr 2.94e-04 loss 0.0788 val_mae 0.0352 val_psnr 29.1710 val_ssim 0.8654 [49s+26s]
+epoch  13 lr 2.93e-04 loss 0.0792 val_mae 0.0342 val_psnr 29.4825 val_ssim 0.8693 [49s+28s]
+epoch  14 lr 2.91e-04 loss 0.0828 val_mae 0.0296 val_psnr 30.2169 val_ssim 0.8794 [51s+25s]
+epoch  15 lr 2.89e-04 loss 0.0782 val_mae 0.0263 val_psnr 30.9269 val_ssim 0.8905 [47s+24s] *
+epoch  16 lr 2.87e-04 loss 0.0814 val_mae 0.0338 val_psnr 29.5169 val_ssim 0.8702 [47s+23s]
+epoch  17 lr 2.85e-04 loss 0.0783 val_mae 0.0265 val_psnr 30.7772 val_ssim 0.8873 [44s+24s]
+epoch  18 lr 2.83e-04 loss 0.0793 val_mae 0.0372 val_psnr 28.8662 val_ssim 0.8614 [48s+24s]
+epoch  19 lr 2.81e-04 loss 0.0770 val_mae 0.0261 val_psnr 30.9846 val_ssim 0.8907 [46s+26s] *
+epoch  20 lr 2.79e-04 loss 0.0814 val_mae 0.0307 val_psnr 30.0398 val_ssim 0.8781 [47s+25s]
+epoch  21 lr 2.76e-04 loss 0.0791 val_mae 0.0333 val_psnr 29.5138 val_ssim 0.8701 [46s+24s]
+epoch  22 lr 2.74e-04 loss 0.0789 val_mae 0.0268 val_psnr 30.9819 val_ssim 0.8912 [46s+24s]
+epoch  23 lr 2.71e-04 loss 0.0762 val_mae 0.0329 val_psnr 29.6874 val_ssim 0.8725 [46s+27s]
+epoch  24 lr 2.68e-04 loss 0.0751 val_mae 0.0286 val_psnr 30.6074 val_ssim 0.8839 [56s+27s]
+epoch  25 lr 2.65e-04 loss 0.0772 val_mae 0.0373 val_psnr 29.0870 val_ssim 0.8615 [50s+27s]
+epoch  26 lr 2.62e-04 loss 0.0756 val_mae 0.0285 val_psnr 30.5771 val_ssim 0.8852 [50s+28s]
+epoch  27 lr 2.59e-04 loss 0.0765 val_mae 0.0279 val_psnr 30.5195 val_ssim 0.8897 [51s+27s]
+epoch  28 lr 2.55e-04 loss 0.0740 val_mae 0.0246 val_psnr 31.4994 val_ssim 0.8978 [50s+26s] *
+epoch  29 lr 2.52e-04 loss 0.0739 val_mae 0.0279 val_psnr 30.5838 val_ssim 0.8891 [52s+28s]
+epoch  30 lr 2.48e-04 loss 0.0768 val_mae 0.0279 val_psnr 30.7499 val_ssim 0.8897 [53s+27s]
+epoch  31 lr 2.45e-04 loss 0.0744 val_mae 0.0242 val_psnr 31.6943 val_ssim 0.8983 [52s+28s] *
+epoch  32 lr 2.41e-04 loss 0.0744 val_mae 0.0311 val_psnr 30.0701 val_ssim 0.8800 [46s+29s]
+epoch  33 lr 2.37e-04 loss 0.0748 val_mae 0.0280 val_psnr 30.7100 val_ssim 0.8888 [55s+32s]
+epoch  34 lr 2.33e-04 loss 0.0737 val_mae 0.0303 val_psnr 30.2602 val_ssim 0.8839 [56s+32s]
+epoch  35 lr 2.29e-04 loss 0.0735 val_mae 0.0309 val_psnr 30.2230 val_ssim 0.8815 [54s+27s]
+epoch  36 lr 2.25e-04 loss 0.0755 val_mae 0.0247 val_psnr 31.5252 val_ssim 0.8990 [51s+27s]
+epoch  37 lr 2.21e-04 loss 0.0714 val_mae 0.0246 val_psnr 31.5281 val_ssim 0.8989 [48s+26s]
+epoch  38 lr 2.17e-04 loss 0.0737 val_mae 0.0283 val_psnr 30.6472 val_ssim 0.8900 [48s+26s]
+epoch  39 lr 2.13e-04 loss 0.0730 val_mae 0.0274 val_psnr 30.7973 val_ssim 0.8921 [48s+26s]
+epoch  40 lr 2.08e-04 loss 0.0733 val_mae 0.0304 val_psnr 30.2821 val_ssim 0.8832 [47s+26s]
+epoch  41 lr 2.04e-04 loss 0.0713 val_mae 0.0307 val_psnr 30.1420 val_ssim 0.8833 [47s+24s]
+epoch  42 lr 1.99e-04 loss 0.0732 val_mae 0.0278 val_psnr 30.7283 val_ssim 0.8913 [45s+24s]
+epoch  43 lr 1.95e-04 loss 0.0735 val_mae 0.0260 val_psnr 31.1768 val_ssim 0.8980 [45s+24s]
+epoch  44 lr 1.90e-04 loss 0.0736 val_mae 0.0317 val_psnr 29.9399 val_ssim 0.8799 [45s+24s]
+epoch  45 lr 1.86e-04 loss 0.0729 val_mae 0.0306 val_psnr 30.1992 val_ssim 0.8844 [45s+24s]
+epoch  46 lr 1.81e-04 loss 0.0710 val_mae 0.0249 val_psnr 31.4182 val_ssim 0.8989 [45s+24s]
+epoch  47 lr 1.76e-04 loss 0.0723 val_mae 0.0250 val_psnr 31.4076 val_ssim 0.8990 [45s+24s]
+epoch  48 lr 1.72e-04 loss 0.0708 val_mae 0.0280 val_psnr 30.7814 val_ssim 0.8908 [45s+24s]
+epoch  49 lr 1.67e-04 loss 0.0722 val_mae 0.0266 val_psnr 31.0763 val_ssim 0.8931 [48s+26s]
+epoch  50 lr 1.62e-04 loss 0.0715 val_mae 0.0281 val_psnr 30.7211 val_ssim 0.8890 [47s+24s]
+epoch  51 lr 1.58e-04 loss 0.0709 val_mae 0.0278 val_psnr 30.7750 val_ssim 0.8902 [45s+24s]
+epoch  52 lr 1.53e-04 loss 0.0707 val_mae 0.0283 val_psnr 30.5556 val_ssim 0.8904 [45s+24s]
+epoch  53 lr 1.48e-04 loss 0.0678 val_mae 0.0298 val_psnr 30.4390 val_ssim 0.8855 [45s+24s]
+epoch  54 lr 1.44e-04 loss 0.0708 val_mae 0.0273 val_psnr 30.9125 val_ssim 0.8923 [44s+24s]
+epoch  55 lr 1.39e-04 loss 0.0744 val_mae 0.0291 val_psnr 30.5758 val_ssim 0.8880 [45s+24s]
+epoch  56 lr 1.34e-04 loss 0.0730 val_mae 0.0268 val_psnr 30.9864 val_ssim 0.8943 [45s+24s]
+early stopping: no improvement in 25 epochs
+NIR / NDVI MAE (model vs identity): {'nir_mae_model': 0.0483, 'nir_mae_identity': 0.1226, 'ndvi_mae_model': 0.1246, 'ndvi_mae_identity': 0.1781}
+                   model region  images    mae    psnr   ssim  pooled_r2
+                identity  whole    1186 0.1198 20.5665 0.7107   -25.7589
+unet_SEN12MSCR_in13_out4  whole    1186 0.0207 32.5322 0.9042     0.4176
+{
+ "run": "unet_SEN12MSCR_in13_out4",
+ "parameters": 7766020,
+ "checkpoint_mb": 93.33,
+ "weights_mb": 31.09,
+ "best_epoch": 31,
+ "epochs_run": 56,
+ "best_val_mae": 0.02424944420911193,
+ "train_time_s": 1501.6,
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "test_tiles": 1186,
+ "inference_ms_per_tile": 11.49,
+ "best": 0.02424944420911193,
+ "monitor": "val_mae",
+ "total_train_time_s": 2679.7
+}

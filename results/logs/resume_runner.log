@@ -1,0 +1,12 @@
+=== stage 1 09:31:50
+exit 0
+=== compare 09:38:51
+exit 0
+=== report 09:38:58
+exit 0
+=== notebooks 09:38:59
+exit 0
+=== tests 09:40:05
+exit 0
+54 passed in 63.70s (0:01:03)
+all done 09:41:14

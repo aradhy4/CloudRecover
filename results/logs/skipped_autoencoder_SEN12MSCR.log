@@ -1,0 +1,3 @@
+device cuda | autoencoder_SEN12MSCR | profile standard
+parameters: 9,494,147
+train images 5361 (per epoch 2000), val tiles 1127

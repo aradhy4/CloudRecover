@@ -1,0 +1,21 @@
+autoencoder_RICE1: consistent=False max diff {'whole_mae': 2.109593629029405e-05, 'whole_rmse': 2.232546895120091e-05, 'whole_ssim': 9.447673554818792e-06, 'whole_psnr': 0.0019702688719789307} png_ok=True
+    full_image      MAE 0.0563 PSNR 23.43 SSIM 0.6155
+    identity        MAE 0.1257 PSNR 17.65 SSIM 0.7661
+    stitched_tiles  MAE 0.0568 PSNR 23.36 SSIM 0.6115
+autoencoder_RICE2: consistent=True max diff {'whole_mae': 7.2355358800846314e-06, 'whole_rmse': 6.331923772001646e-06, 'whole_ssim': 6.208756443193408e-06, 'whole_psnr': 0.000547464338321646} png_ok=True
+    full_image      MAE 0.0790 PSNR 21.26 SSIM 0.8070
+    identity        MAE 0.0714 PSNR 22.66 SSIM 0.7582
+    stitched_tiles  MAE 0.0790 PSNR 21.18 SSIM 0.7993
+unet_RICE1: consistent=False max diff {'whole_mae': 3.506236968559007e-05, 'whole_rmse': 3.4661614468467494e-05, 'whole_ssim': 4.101142083123843e-05, 'whole_psnr': 0.0013494962607971672} png_ok=True
+    full_image      MAE 0.0341 PSNR 28.56 SSIM 0.9352
+    identity        MAE 0.1257 PSNR 17.65 SSIM 0.7661
+    stitched_tiles  MAE 0.0348 PSNR 28.33 SSIM 0.9312
+unet_RICE2: consistent=False max diff {'whole_mae': 4.316920581004524e-06, 'whole_rmse': 4.569246609562039e-06, 'whole_ssim': 1.3594900320046399e-05, 'whole_psnr': 0.001612844251262402} png_ok=True
+    full_image      MAE 0.0504 PSNR 25.29 SSIM 0.8400
+    identity        MAE 0.0714 PSNR 22.66 SSIM 0.7582
+    stitched_tiles  MAE 0.0504 PSNR 25.22 SSIM 0.8370
+skip unet_RICE2_fold0of3: not evaluated yet
+skip unet_RICE2_fold1of3: not evaluated yet
+skip unet_RICE2_fold2of3: not evaluated yet
+unet_SEN12MSCR: consistent=True max diff {'whole_mae': 3.911491262442723e-06, 'whole_rmse': 3.6183941957285137e-06, 'whole_ssim': 1.4767969600093522e-05, 'whole_psnr': 0.0009442547917046795} png_ok=True
+VERIFICATION FAILED

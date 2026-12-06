@@ -1,0 +1,93 @@
+{
+ "rgb_by_input": [
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "input_output": "identity (input)",
+   "model": "identity",
+   "mae": 0.2161,
+   "psnr": 16.0173,
+   "ssim": 0.5626,
+   "pooled_r2": -190.2522,
+   "tiles": 4
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "input_output": "13 bands -> RGB+NIR",
+   "model": "unet_SEN12MSCR_in13_out4",
+   "mae": 0.2116,
+   "psnr": 16.3794,
+   "ssim": 0.5701,
+   "pooled_r2": -185.6623,
+   "tiles": 4
+  }
+ ],
+ "ndvi_overall": [
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "nir_mae_model": 0.1772,
+   "nir_mae_identity": 0.1796,
+   "ndvi_mae_model": 0.2543,
+   "ndvi_mae_identity": 0.2607
+  }
+ ],
+ "ndvi_by_season": [
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "season": "fall",
+   "nir_mae_model": 0.0297,
+   "nir_mae_identity": 0.0314,
+   "ndvi_mae_model": 0.1468,
+   "ndvi_mae_identity": 0.1611
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "season": "spring",
+   "nir_mae_model": 0.0373,
+   "nir_mae_identity": 0.0399,
+   "ndvi_mae_model": 0.2029,
+   "ndvi_mae_identity": 0.2096
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "season": "winter",
+   "nir_mae_model": 0.3209,
+   "nir_mae_identity": 0.3236,
+   "ndvi_mae_model": 0.3338,
+   "ndvi_mae_identity": 0.3362
+  }
+ ],
+ "ndvi_by_change": [
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "change_bin": "<10%",
+   "nir_mae_model": NaN,
+   "nir_mae_identity": NaN,
+   "ndvi_mae_model": NaN,
+   "ndvi_mae_identity": NaN
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "change_bin": "10-30%",
+   "nir_mae_model": NaN,
+   "nir_mae_identity": NaN,
+   "ndvi_mae_model": NaN,
+   "ndvi_mae_identity": NaN
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "change_bin": "30-60%",
+   "nir_mae_model": 0.0297,
+   "nir_mae_identity": 0.0314,
+   "ndvi_mae_model": 0.1468,
+   "ndvi_mae_identity": 0.1611
+  },
+  {
+   "run": "unet_SEN12MSCR_in13_out4",
+   "change_bin": ">60%",
+   "nir_mae_model": 0.2264,
+   "nir_mae_identity": 0.229,
+   "ndvi_mae_model": 0.2902,
+   "ndvi_mae_identity": 0.294
+  }
+ ]
+}

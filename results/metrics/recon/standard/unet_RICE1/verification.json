@@ -1,0 +1,41 @@
+{
+  "run": "unet_RICE1",
+  "dataset": "RICE1",
+  "tiles_checked": 40,
+  "max_abs_diff_vs_reported": {
+    "whole_mae": 3.506236968559007e-05,
+    "whole_rmse": 3.4661614468467494e-05,
+    "whole_ssim": 4.101142083123843e-05,
+    "whole_psnr": 0.0013494962607971672
+  },
+  "consistent": true,
+  "png_roundtrip_max_error": 0.001960810025533055,
+  "png_quantisation_bound": 0.00196078431372549,
+  "png_ok": true,
+  "full_image_metrics": [
+    {
+      "model": "full_image",
+      "region": "whole",
+      "images": 72,
+      "mae": 0.03409,
+      "psnr": 28.5563,
+      "ssim": 0.93524
+    },
+    {
+      "model": "identity",
+      "region": "whole",
+      "images": 72,
+      "mae": 0.12565,
+      "psnr": 17.64892,
+      "ssim": 0.76607
+    },
+    {
+      "model": "stitched_tiles",
+      "region": "whole",
+      "images": 72,
+      "mae": 0.03475,
+      "psnr": 28.33011,
+      "ssim": 0.93115
+    }
+  ]
+}

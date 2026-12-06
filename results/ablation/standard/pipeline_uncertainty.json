@@ -1,0 +1,65 @@
+{
+ "final_row": "C",
+ "final_stage": "stage1",
+ "val_mae_candidates": {
+  "C": 0.04310418495851505,
+  "D": 0.05130559845137914,
+  "G": 0.054924027198029836
+ },
+ "T": 5,
+ "spearman": 0.541229089321287,
+ "pearson": 0.41209614276885986,
+ "ause": 0.2384666754305363,
+ "aurg": 0.4334893423318862,
+ "scale_from_val": 334.00018310546875,
+ "coverage_raw": {
+  "0.50": 0.041780291863207544,
+  "0.80": 0.0791061689268868,
+  "0.90": 0.10114408289111636,
+  "0.95": 0.11946998452240566
+ },
+ "coverage_calibrated": {
+  "0.50": 0.9301942069575472,
+  "0.80": 0.9713841084414309,
+  "0.90": 0.9805854461477987,
+  "0.95": 0.9855542452830188
+ },
+ "risk_coverage": {
+  "0.50": 0.01977606490254402,
+  "0.70": 0.02513902634382248,
+  "0.80": 0.02950977347791195,
+  "0.90": 0.03438516706228256,
+  "1.00": 0.03926476836204529
+ },
+ "reliability_classes": [
+  {
+   "reliability": "high",
+   "pixel_share": 0.24986411040683962,
+   "mean_abs_error": 0.014968554489314556,
+   "share_in_true_cloud": 0.0562197538830253
+  },
+  {
+   "reliability": "medium",
+   "pixel_share": 0.7283520968455188,
+   "mean_abs_error": 0.04641784355044365,
+   "share_in_true_cloud": 0.44466580021692864
+  },
+  {
+   "reliability": "low",
+   "pixel_share": 0.02178379274764151,
+   "mean_abs_error": 0.07878010720014572,
+   "share_in_true_cloud": 0.9995770776062592
+  }
+ ],
+ "thresholds": {
+  "high_max_expected_error": 0.03,
+  "low_min_expected_error": 0.08
+ },
+ "costs_ms_per_512px_image": {
+  "segmentation": 15.4,
+  "unet_deterministic": 16.0,
+  "unet_mc_T5": 75.4,
+  "full_pipeline": 106.7
+ },
+ "refiner_parameters": 7764547
+}

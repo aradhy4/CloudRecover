@@ -66,3 +66,16 @@ def assert_no_leakage(df: pd.DataFrame, group_col: str = "group", id_col: str = 
     per_group = df.groupby(group_col)[split_col].nunique()
     if (per_group > 1).any():
         raise AssertionError(f"groups in several splits: {per_group[per_group > 1].index.tolist()[:5]}")
+
+
+def group_folds(df: pd.DataFrame, group_col: str = "group", k: int = 3) -> dict:
+    """Assign whole groups to k folds, largest first into the currently smallest fold (deterministic).
+    Used for out-of-fold stage-1 predictions on the training split (no image is predicted by a model
+    that saw its scene)."""
+    sizes = df.groupby(group_col).size().sort_values(ascending=False, kind="stable")
+    load, out = [0] * k, {}
+    for g, n in sizes.items():
+        f = int(np.argmin(load))
+        out[g] = f
+        load[f] += int(n)
+    return out

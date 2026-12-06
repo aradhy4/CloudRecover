@@ -1,0 +1,15 @@
+  100/736 [60s]
+  200/736 [106s]
+  300/736 [165s]
+  400/736 [227s]
+  500/736 [277s]
+  600/736 [323s]
+  700/736 [375s]
+{
+ "T": 5,
+ "n_folds": 3,
+ "unc_scale": 77.23768615722656,
+ "unc_scale_note": "uncertainty input = mean-channel MC std * unc_scale, clipped to [0, 1]; unc_scale = 1 / median over training images of the 99th-percentile std (OOF train only)",
+ "images": 736,
+ "seconds": 393.4
+}

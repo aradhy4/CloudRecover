@@ -248,8 +248,111 @@ def nb_04():
     ]
 
 
+RESULTS_SETUP = SETUP + '''
+from IPython.display import Image, display, Markdown
+import os
+PROFILE = os.environ.get("CLOUDRECOVER_PROFILE", "standard")   # "smoke" runs are code tests only
+RES = ROOT / "results"
+def table(path, **kw):
+    path = RES / path
+    if not path.exists():
+        display(Markdown(f"*not available yet: `{path.relative_to(ROOT)}`*")); return None
+    df = pd.read_csv(path, **kw); display(df.round(4)); return df
+def jload(path):
+    path = RES / path
+    return json.loads(path.read_text()) if path.exists() else None
+def img(path, width=1100):
+    path = RES / path
+    display(Image(str(path), width=width)) if path.exists() else display(Markdown(f"*missing figure `{path.relative_to(ROOT)}`*"))'''
+
+
+def nb_05():
+    return [
+        ("md", "# 05 · Model Training and Comparison\n\nClassical baselines (Random Forest, XGBoost on 26 per-pixel features of "
+               "the cloudy image), convolutional autoencoder, residual U-Net (all trained from scratch) and the cloud "
+               "segmentation U-Net. Every number is read from files written by `scripts/train_*.py`, "
+               "`scripts/verify_reconstructions.py` and `scripts/compare_models.py`. Test splits are unseen scene groups."),
+        ("code", RESULTS_SETUP),
+        ("md", "## Classical baselines (Phase 5)\nPer-tile means on the test split; pooled R² over all test pixels."),
+        ("code", 'ml = table(f"metrics/ml_baselines/{PROFILE}/summary.csv")\nimg(f"plots/ml_baselines/{PROFILE}/01_whole_image_metrics.png")\n'
+                 'img(f"plots/ml_baselines/{PROFILE}/02_rice2_regions.png")'),
+        ("md", "## Deep reconstruction models (Phase 6) and multispectral input (Phase 8)\nAll models on one table "
+               "(`scripts/compare_models.py`)."),
+        ("code", 'comp = table(f"metrics/comparison_{PROFILE}.csv")\nfor f in sorted((RES / "plots" / "comparison" / PROFILE).glob("*.png")):\n    img(f.relative_to(RES))'),
+        ("md", "## Training curves"),
+        ("code", 'runs = sorted(p for p in (ROOT / "checkpoints" / "recon" / PROFILE).glob("*") if (p / "history.csv").exists() and "fold" not in p.name)\n'
+                 'fig, axes = plt.subplots(1, 2, figsize=(14, 4))\nfor p in runs:\n    h = pd.read_csv(p / "history.csv")\n'
+                 '    axes[0].plot(h.epoch, h.train_loss, label=p.name); axes[1].plot(h.epoch, h.val_mae, label=p.name)\n'
+                 'axes[0].set_title("training loss"); axes[1].set_title("validation MAE"); axes[1].legend(fontsize=7); plt.show()'),
+        ("md", "## Costs"),
+        ("code", 'rows = []\nfor p in sorted((RES / "metrics" / "recon" / PROFILE).glob("*/costs.json")):\n'
+                 '    rows.append({"run": p.parent.name, **json.loads(p.read_text())})\npd.DataFrame(rows)'),
+        ("md", "## Verification: displayed images = reported metrics\n`scripts/verify_reconstructions.py` recomputes metrics from "
+               "the saved predictions through the shared inference function and checks lossless PNG round trips."),
+        ("code", 'v = ROOT / "docs" / f"verification_{PROFILE}.md"\ndisplay(Markdown(v.read_text(encoding="utf-8"))) if v.exists() else print("missing", v)'),
+        ("md", "## Example reconstructions (RICE-II U-Net, test)"),
+        ("code", 'for f in sorted((RES / "predictions" / "recon" / PROFILE / "unet_RICE2").glob("*.png"))[:4]:\n    img(f.relative_to(RES))'),
+        ("md", "## Cloud segmentation (Phase 7)\nThreshold selected on validation (max F1) and applied unchanged to test."),
+        ("code", 'm = jload(f"metrics/seg/{PROFILE}/metrics.json")\nif m:\n    display(pd.Series(m["test_at_selected"]).to_frame("test"))\n'
+                 '    print({k: m[k] for k in ("roc_auc", "average_precision", "thin_cloud_recall", "thick_cloud_recall")})\n'
+                 'table(f"metrics/seg/{PROFILE}/by_coverage.csv")\nfor f in sorted((RES / "plots" / "seg" / PROFILE).glob("*.png")):\n    img(f.relative_to(RES))'),
+    ]
+
+
+def nb_06():
+    return [
+        ("md", "# 06 · Uncertainty and the CloudRecover Pipeline\n\nMC Dropout (Gal & Ghahramani, 2016) with T = 5/10/20/30 "
+               "passes, BatchNorm in eval mode. Calibration (std scale, isotonic error model, reliability thresholds) is "
+               "fitted on the validation split only. Sparsification / AUSE follow Ilg et al. (2018)."),
+        ("code", RESULTS_SETUP),
+        ("md", "## Uncertainty quality by number of passes (Phase 9)"),
+        ("code", 's = table(f"uncertainty/{PROFILE}/summary_all.csv")'),
+        ("code", 'for run in ("unet_RICE2", "unet_RICE1", "unet_SEN12MSCR"):\n    c = jload(f"uncertainty/{PROFILE}/{run}/calibration.json")\n'
+                 '    if c: print(run, "recommended T:", c.get("recommended_T"))\n'
+                 '    img(f"uncertainty/{PROFILE}/{run}/01_uncertainty_quality.png")\n    img(f"uncertainty/{PROFILE}/{run}/02_examples.png")'),
+        ("md", "## Leakage-safe stage-1 predictions (Phase 10)\nTraining images get predictions from 3 scene-group fold models "
+               "that never saw them; validation/test images from the main models."),
+        ("code", 'meta = ROOT / "data" / "processed" / "stage1" / PROFILE / "meta.json"\nm = json.loads(meta.read_text()) if meta.exists() else {}\n'
+                 '{k: v for k, v in m.items() if k != "fold_of_group"}'),
+        ("md", "## Refinement training"),
+        ("code", 'fig, ax = plt.subplots(figsize=(8, 4))\nfor v in ("unc", "nounc"):\n    h = ROOT / "checkpoints" / "refine" / PROFILE / f"refine_{v}_RICE2" / "history.csv"\n'
+                 '    if h.exists():\n        h = pd.read_csv(h); ax.plot(h.epoch, h.val_mae, label=f"refiner ({v})")\nax.set_ylabel("val MAE"); ax.legend(); plt.show()'),
+        ("md", "## Final uncertainty and reliability maps (Phase 11)\nUncertainty is recomputed after refinement; pixels are "
+               "classed high / medium / low reliability from the validation-fitted error model (thresholds 0.03 / 0.08 "
+               "expected |error|, fixed in advance)."),
+        ("code", 'u = jload(f"ablation/{PROFILE}/pipeline_uncertainty.json")\nif u:\n    print({k: u[k] for k in ("T", "spearman", "pearson", "ause", "aurg", "scale_from_val")})\n'
+                 '    display(pd.DataFrame(u["reliability_classes"]).round(4))\n    display(pd.DataFrame({"raw": u["coverage_raw"], "calibrated": u["coverage_calibrated"]}))\n'
+                 '    print("ms per 512 px image:", u["costs_ms_per_512px_image"])\nimg(f"ablation/{PROFILE}/02_reliability.png")\nimg(f"ablation/{PROFILE}/03_examples.png")'),
+    ]
+
+
+def nb_07():
+    return [
+        ("md", "# 07 · Evaluation: Ablation, Robustness and NDVI\n\nPhases 12-14. RICE-II test tiles for the ablation; "
+               "RICE-I/RICE-II/SEN12MS-CR test splits for robustness; SEN12MS-CR for NDVI."),
+        ("code", RESULTS_SETUP),
+        ("md", "## Ablation (Phase 12)\nA U-Net · B + soft mask guidance · C + MC mean · D + refinement without uncertainty · "
+               "E + uncertainty-guided refinement, no final blend · G full CloudRecover · oracle = true-mask blend (not deployable). "
+               "F (auxiliary input) is the SEN12MS-CR multispectral experiment below; SAR is not available."),
+        ("code", 'ab = table(f"ablation/{PROFILE}/ablation_summary.csv")\nif ab is not None:\n'
+                 '    display(ab.pivot_table(index=["row", "description"], columns="region", values="mae").round(4))\n'
+                 'img(f"ablation/{PROFILE}/01_ablation_mae.png")\ntable(f"ablation/{PROFILE}/thin_thick.csv")\ntable(f"ablation/{PROFILE}/by_coverage.csv")'),
+        ("md", "## Robustness (Phase 13)\nCoverage bins from the true mask; thin vs thick (mask classes); terrain; "
+               "cross-dataset model swaps; input radiometric perturbations (sensitivity check, no clouds synthesised)."),
+        ("code", 'for f in ("cross_dataset.csv", "rice2_thin_thick.csv", "rice2_by_coverage.csv", "by_terrain.csv", "rice2_perturbations.csv", '
+                 '"sen12_by_season.csv", "sen12_by_change.csv"):\n    display(Markdown(f"**{f}**")); table(f"robustness/{PROFILE}/{f}")\n'
+                 'img(f"robustness/{PROFILE}/01_rice2_robustness.png")\nimg(f"robustness/{PROFILE}/02_cross_dataset.png")'),
+        ("md", "## Multispectral auxiliary input and NDVI (Phases 8 and 14)\nSentinel-2 extra bands as a substitute for "
+               "the unavailable SAR. NDVI = (B8 - B4) / (B8 + B4)."),
+        ("code", 'table(f"ndvi/{PROFILE}/rgb_metrics_by_input.csv")\ntable(f"ndvi/{PROFILE}/ndvi_overall.csv")\ntable(f"ndvi/{PROFILE}/ndvi_by_season.csv")\n'
+                 'img(f"ndvi/{PROFILE}/01_ndvi_summary.png")\nimg(f"ndvi/{PROFILE}/02_ndvi_examples.png")'),
+    ]
+
+
 BUILDERS = {"01": ("01_dataset_inspection.ipynb", nb_01), "02": ("02_preprocessing.ipynb", nb_02),
-            "03": ("03_exploratory_data_analysis.ipynb", nb_03), "04": ("04_cloud_analysis.ipynb", nb_04)}
+            "03": ("03_exploratory_data_analysis.ipynb", nb_03), "04": ("04_cloud_analysis.ipynb", nb_04),
+            "05": ("05_model_training.ipynb", nb_05), "06": ("06_uncertainty_pipeline.ipynb", nb_06),
+            "07": ("07_evaluation.ipynb", nb_07)}
 
 
 def build(key: str) -> None:

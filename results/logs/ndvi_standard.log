@@ -1,0 +1,12 @@
+missing unet_SEN12MSCR_in4_out4: skipped
+                     run  nir_mae_model  nir_mae_identity  ndvi_mae_model  ndvi_mae_identity
+unet_SEN12MSCR_in13_out4         0.0483            0.1226          0.1246             0.1781
+                     run season  nir_mae_model  nir_mae_identity  ndvi_mae_model  ndvi_mae_identity
+unet_SEN12MSCR_in13_out4   fall         0.0482            0.1351          0.1337             0.1780
+unet_SEN12MSCR_in13_out4 spring         0.0495            0.1024          0.1502             0.1710
+unet_SEN12MSCR_in13_out4 summer         0.0483            0.1124          0.1222             0.1899
+unet_SEN12MSCR_in13_out4 winter         0.0472            0.1375          0.0970             0.1742
+                     run        input_output                    model    mae    psnr   ssim  pooled_r2  tiles
+          unet_SEN12MSCR    identity (input)                 identity 0.1198 20.5665 0.7107   -25.7589   1186
+          unet_SEN12MSCR          RGB -> RGB           unet_SEN12MSCR 0.0208 32.4302 0.9136     0.4406   1186
+unet_SEN12MSCR_in13_out4 13 bands -> RGB+NIR unet_SEN12MSCR_in13_out4 0.0207 32.5322 0.9042     0.4176   1186

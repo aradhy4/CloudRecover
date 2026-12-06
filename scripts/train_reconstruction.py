@@ -149,6 +149,8 @@ def main() -> None:
     ap.add_argument("--dataset", required=True, choices=["RICE1", "RICE2", "SEN12MSCR"])
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--fold", type=int, default=None, help="K-fold: train without this fold's training scenes; no test evaluation")
+    ap.add_argument("--n-folds", type=int, default=3)
     ap.add_argument("--in-bands", type=int, default=3, choices=[3, 4, 13], help="SEN12MS-CR only: 3 RGB, 4 RGB+NIR, 13 all")
     ap.add_argument("--out-bands", type=int, default=3, choices=[3, 4], help="SEN12MS-CR only: 3 RGB, 4 RGB+NIR")
     args = ap.parse_args()
@@ -158,6 +160,8 @@ def main() -> None:
     set_seed(seed)
     device = get_device(cfg.get("device", "auto"))
     prof, name, run = R["profile"], args.dataset, f"{args.model}_{args.dataset}"
+    if args.fold is not None:
+        run = f"{run}_fold{args.fold}of{args.n_folds}"
     ck = resolve_path(cfg["paths"]["checkpoints"]) / "recon" / prof / run
     out_m = resolve_path(cfg["paths"]["results"]) / "metrics" / "recon" / prof / run
     out_p = resolve_path(cfg["paths"]["results"]) / "predictions" / "recon" / prof / run
@@ -183,7 +187,8 @@ def main() -> None:
     summary = {}
     if not args.eval_only:
         nw = R["num_workers"].get(name, 0)
-        tr = make_dataset(name, "train", augment=True, max_samples=R.get("train_images"), seed=seed, cache=(nw == 0), bands=bands)
+        tr = make_dataset(name, "train", augment=True, max_samples=R.get("train_images"), seed=seed, cache=(nw == 0), bands=bands,
+                          fold=args.fold, n_folds=args.n_folds)
         va = make_dataset(name, "val", max_samples=R.get("val_images"), seed=seed, cache=(nw == 0), bands=bands)
         spe = R.get("samples_per_epoch", {}).get(name)
         sampler = RandomSampler(tr, num_samples=min(spe, len(tr))) if spe else RandomSampler(tr)
@@ -201,6 +206,9 @@ def main() -> None:
             trainer.resume()
         summary = trainer.fit(tl, vl, on_epoch_start=tr.reseed)
     best = ck / "best.pt"
+    if args.fold is not None:
+        print(f"fold model trained ({summary}); the test split is not used by fold models")
+        return
     model, state = load_checkpoint_model(best, lambda **kw: build_model(args.model, **kw), device)
     ev = evaluate(model, name, run, R, device, out_m, out_p, seed)
     costs = {"run": run, "parameters": n_params, "checkpoint_mb": round(best.stat().st_size / 1e6, 2),
