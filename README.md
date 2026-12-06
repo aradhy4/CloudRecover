@@ -322,13 +322,18 @@ reflectance, per tile, per season and per changed-pixel bin, for the RGB+NIR and
 ## 23. Graphical interface
 
 ```bash
-.venv/Scripts/streamlit run gui/app.py
+.venv/Scripts/streamlit run gui/app.py         # presentation app (one screen)
+.venv/Scripts/streamlit run gui/app_full.py    # detailed results browser (7 pages)
 ```
 
-Seven pages: Dashboard, Cloud Reconstruction, Dataset Explorer, EDA Dashboard, Model Performance, Uncertainty
-Analysis, Ablation. The reconstruction page runs `CloudRecover.run` on a RICE-II test image (metrics are computed
-live against the clear reference) or on an uploaded image (no reference exists, so **no accuracy metric is shown**).
-Missing checkpoints or result files are reported, never replaced by placeholder numbers.
+`gui/app.py`: choose a model (thick clouds: CloudRecover trained on RICE-II; thin haze: U-Net trained on RICE-I),
+upload a cloudy image or click a test example (scenes never seen in training; RICE-II examples are spaced over cloud
+cover >= 10% by a fixed rule, not by score), press **Reconstruct**. It shows the reconstruction, the detected clouds,
+the per-pixel reliability map and, when a clear reference exists, PSNR / SSIM / MAE of the input and the output,
+computed live. An upload without a reference gets no score.
+
+`gui/app_full.py`: Dashboard, Cloud Reconstruction, Dataset Explorer, EDA Dashboard, Model Performance,
+Uncertainty Analysis, Ablation. Missing checkpoints or result files are reported, never replaced by placeholder numbers.
 
 ## 24. Reproducing the results
 

@@ -1,10 +1,10 @@
-"""GUI smoke test: every page renders without an exception (Streamlit AppTest, no browser)."""
+"""Full results browser (gui/app_full.py): every page renders without an exception (Streamlit AppTest, no browser)."""
 from pathlib import Path
 
 import pytest
 
 AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
-APP = str(Path(__file__).resolve().parents[1] / "gui" / "app.py")
+APP = str(Path(__file__).resolve().parents[1] / "gui" / "app_full.py")
 PAGES = ["Dashboard", "Dataset Explorer", "EDA Dashboard", "Model Performance", "Uncertainty Analysis", "Ablation",
          "Cloud Reconstruction"]
 
