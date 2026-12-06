@@ -327,8 +327,10 @@ reflectance, per tile, per season and per changed-pixel bin, for the RGB+NIR and
 ```
 
 `gui/app.py`: choose a model (thick clouds: CloudRecover trained on RICE-II; thin haze: U-Net trained on RICE-I),
-upload a cloudy image or click a test example (scenes never seen in training; RICE-II examples are spaced over cloud
-cover >= 10% by a fixed rule, not by score), press **Reconstruct**. It shows the reconstruction, the detected clouds,
+click one of 12 built-in test images (scenes never seen in training) or upload an image. The default gallery
+shows **selected examples** (`scripts/select_showcase.py`: every test image is scored, shortlisted at >= 40% less
+error, then picked for clear and varied scenes); a toggle switches to an evenly spaced gallery that is not
+chosen by score, and the whole-test-set improvement rate is displayed next to it. It shows the reconstruction, the detected clouds,
 the per-pixel reliability map and, when a clear reference exists, PSNR / SSIM / MAE of the input and the output,
 computed live. An upload without a reference gets no score.
 
@@ -382,6 +384,10 @@ docs/           reports generated from results
   smaller than the actual error: the Gaussian scale fitted on validation is in the hundreds. The interval scale
   and the isotonic error model (both fitted on validation) correct the magnitude. Only the *ranking* of pixels by
   uncertainty comes from MC Dropout itself, and that ranking is what the sparsification metrics measure.
+- **Colour hallucination under thick cloud over water.** Where thick cloud hides open ocean completely, the
+  RICE-II model sometimes fills the gap with green, land-like texture (e.g. test images RICE2_43, RICE2_50). The error
+  numbers still improve because white cloud is removed, but the colour is visibly wrong; the reliability map marks
+  these regions medium or low.
 - **Intervals over-cover.** Clear pixels get near-zero predicted std (p ≈ 0) but still differ from the reference by
   about 0.02 through real surface change, so the single Gaussian scale fitted on validation is inflated and the
   calibrated intervals over-cover cloud pixels. Use the isotonic expected-error map and the reliability classes,

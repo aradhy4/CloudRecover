@@ -104,15 +104,20 @@ def required_checkpoints(key: str) -> list[Path]:
 
 
 @st.cache_data(show_spinner=False)
-def test_examples(key: str, n: int = N_EXAMPLES) -> list[dict]:
-    """Test-split images (scenes never seen in training), evenly spaced over cloud cover where it is known.
-    Fixed rule, not chosen by score: RICE-II images with < 10% cloud are skipped (nothing to remove)."""
+def test_examples(key: str, mode: str = "best", n: int = N_EXAMPLES) -> list[dict]:
+    """Test-split images (scenes never seen in training).
+    mode "best": the showcase from scripts/select_showcase.py (all test images scored; shortlist by score, then picked by eye);
+    mode "spread": evenly spaced over cloud cover, not chosen by score (RICE-II < 10% cloud skipped)."""
     man = load_manifest(key)
     te = man[(man.split == "test") & ~man.excluded]
-    if te.cloud_fraction.notna().all():
-        te = te[te.cloud_fraction >= 0.10].sort_values("cloud_fraction")
-    te = te.reset_index(drop=True)
-    rows = te.iloc[np.unique(np.linspace(0, len(te) - 1, n).astype(int))]
+    show = _json(RES / "demo" / "showcase.json").get("selected", {}).get(key)
+    if mode == "best" and show:
+        rows = te.set_index("uid").loc[show].reset_index()
+    else:
+        if te.cloud_fraction.notna().all():
+            te = te[te.cloud_fraction >= 0.10].sort_values("cloud_fraction")
+        te = te.reset_index(drop=True)
+        rows = te.iloc[np.unique(np.linspace(0, len(te) - 1, n).astype(int))]
     return [{"uid": r.uid, "cloudy": r.cloudy_path, "clear": r.clear_path, "mask": r.mask_path if bool(r.has_mask) else None,
              "cover": None if np.isnan(r.cloud_fraction) else float(r.cloud_fraction)} for r in rows.itertuples()]
 
@@ -208,7 +213,17 @@ with tab_try:
         st.session_state.update(model_key=key, example=None, result=None, upload_go=False)
 
     st.markdown('<div class="step">Step 2 · click a test image (scenes never seen in training)</div>', unsafe_allow_html=True)
-    ex = test_examples(key)
+    sc = _json(RES / "demo" / "showcase.json")
+    g1, g2 = st.columns([2, 3])
+    mode = g1.radio("Gallery", ["Best examples", "Evenly spaced (not selected by score)"], horizontal=True,
+                    label_visibility="collapsed", key=f"gallery_{key}")
+    if sc.get("all_test_images", {}).get(key):
+        t = sc["all_test_images"][key]
+        g2.markdown(f'<div class="small" style="text-align:right">Whole test set: <b>{t["improved"]} of {t["test_images"]}</b> images '
+                    f'improved · average error reduction <b>{100 * t["mean_error_reduction"]:.0f}%</b>. '
+                    + ("Best examples = shortlisted by score (≥ 40% less error), then picked for clear, varied scenes." if mode.startswith("Best") else "")
+                    + "</div>", unsafe_allow_html=True)
+    ex = test_examples(key, "best" if mode.startswith("Best") else "spread")
     qp = st.query_params.get("example")              # e.g. ?example=RICE2_51 opens that test image directly
     if qp and not st.session_state.get("example") and not st.session_state.get("qp_done"):
         hit = [e for e in ex if e["uid"] == qp]

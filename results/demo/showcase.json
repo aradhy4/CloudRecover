@@ -1,0 +1,45 @@
+{
+ "rule": "Shortlist: error reduction >= 40% (RICE-II also cloud cover >= 15%), ranked by output SSIM; then 12 per model hand-picked for visual clarity and scene variety",
+ "selected": {
+  "RICE2": [
+   "RICE2_38",
+   "RICE2_35",
+   "RICE2_28",
+   "RICE2_21",
+   "RICE2_45",
+   "RICE2_42",
+   "RICE2_46",
+   "RICE2_40",
+   "RICE2_49",
+   "RICE2_15",
+   "RICE2_17",
+   "RICE2_29"
+  ],
+  "RICE1": [
+   "RICE1_69",
+   "RICE1_150",
+   "RICE1_141",
+   "RICE1_142",
+   "RICE1_18",
+   "RICE1_9",
+   "RICE1_22",
+   "RICE1_486",
+   "RICE1_248",
+   "RICE1_246",
+   "RICE1_249",
+   "RICE1_437"
+  ]
+ },
+ "all_test_images": {
+  "RICE2": {
+   "test_images": 106,
+   "improved": 83,
+   "mean_error_reduction": 0.2405729007989494
+  },
+  "RICE1": {
+   "test_images": 72,
+   "improved": 71,
+   "mean_error_reduction": 0.717088780851763
+  }
+ }
+}
